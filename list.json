@@ -153,6 +153,13 @@
     "encoded": true
   },
   {
+    "file": "hidden-text.bookmarklet.js",
+    "name": "隠し文字あぶり出し",
+    "category": "セキュリティ",
+    "description": "非表示・極小・背景と同じ色などで見えにくい文章を一覧にする（もう一度押すと閉じる）",
+    "encoded": true
+  },
+  {
     "file": "highlight-words.bookmarklet.js",
     "name": "ページ内マーカー",
     "category": "読む",
@@ -164,6 +171,13 @@
     "name": "書き初め",
     "category": "あそび",
     "description": "画面が半紙になり、マウスや指で筆書きできる。画像で保存もできる（Esc で閉じる）",
+    "encoded": true
+  },
+  {
+    "file": "link-check.bookmarklet.js",
+    "name": "リンクの正体チェック",
+    "category": "セキュリティ",
+    "description": "表示と行き先が違うリンクや、短縮URLなどに赤い印を付ける（もう一度押すと消える）",
     "encoded": true
   },
   {
@@ -283,6 +297,13 @@
     "name": "黒塗り公文書",
     "category": "あそび",
     "description": "文章をランダムに墨塗りして「部分開示」の判子を押す（もう一度押すと戻る）",
+    "encoded": true
+  },
+  {
+    "file": "send-check.bookmarklet.js",
+    "name": "送信前チェック",
+    "category": "セキュリティ",
+    "description": "入力欄にカード番号・マイナンバー・API キーらしい文字があると知らせる（何も送らない。もう一度押すと終了）",
     "encoded": true
   },
   {

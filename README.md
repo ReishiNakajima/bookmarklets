@@ -67,6 +67,9 @@
 | [red-sheet](src/red-sheet.js) | 赤シート | 選んだ語を隠し、クリックで開く |
 | [number-quiz](src/number-quiz.js) | 数字当てクイズ | 本文の数字を伏せる |
 | [read-later](src/read-later.js) | 未来の自分へ | 何日後かに読み直す予定をカレンダーに作る |
+| [link-check](src/link-check.js) | リンクの正体チェック | 表示と行き先が違うリンクや、短縮URLなどに印を付ける |
+| [send-check](src/send-check.js) | 送信前チェック | 入力欄のカード番号・マイナンバー・APIキーらしい文字を知らせる（何も送らない） |
+| [hidden-text](src/hidden-text.js) | 隠し文字あぶり出し | 非表示・極小・薄い文字を一覧にする |
 
 パスワード生成は表示中のページの上で動くので、信用できないサイトでは使わない（ページ側のスクリプトに書き換えられる可能性がある）。
 

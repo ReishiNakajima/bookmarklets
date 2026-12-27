@@ -1,14 +1,6 @@
 // @name 通信先の見える化
 // @category セキュリティ
 // @desc このページが読み込んだ外部の会社（ドメイン）と、保存データやフォームの送り先を一覧にする
-// 会社の単位に近いドメイン（例：a.b.example.co.jp → example.co.jp）
-function baseDomain(host) {
-  if (/^[\d.]+$|:/.test(host)) return host;
-  const p = host.split('.');
-  const n = /^(co|ne|or|ac|go|ad|ed|gr|lg|com|net|org|gov|edu)\.[a-z]{2}$/.test(p.slice(-2).join('.')) ? 3 : 2;
-  return p.slice(-n).join('.');
-}
-
 // ---- 実行
 const s = session('thirdparty');
 if (!s) return;
