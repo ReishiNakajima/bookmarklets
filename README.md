@@ -62,6 +62,11 @@
 | [clock-out](src/clock-out.js) | 退勤カウントダウン | 定時までの残り時間を出す（時刻はそのサイトに覚える） |
 | [table-sort](src/table-sort.js) | 表の並べ替え | 見出しクリックで並べ替え。結合セルのある表は対象外 |
 | [aquarium](src/aquarium.js) | 水槽 | 息抜き。下に水槽を出し、クリックでエサ |
+| [commute-read](src/commute-read.js) | 通勤で言うと | 記事の長さを「どの駅まで読めるか」に直す（公開版は山手線） |
+| [third-party](src/third-party.js) | 通信先の見える化 | 読み込んだ外部ドメイン、フォームの送り先、保存データの件数 |
+| [red-sheet](src/red-sheet.js) | 赤シート | 選んだ語を隠し、クリックで開く |
+| [number-quiz](src/number-quiz.js) | 数字当てクイズ | 本文の数字を伏せる |
+| [read-later](src/read-later.js) | 未来の自分へ | 何日後かに読み直す予定をカレンダーに作る |
 
 パスワード生成は表示中のページの上で動くので、信用できないサイトでは使わない（ページ側のスクリプトに書き換えられる可能性がある）。
 
@@ -75,6 +80,8 @@
 `toast`（右下の通知）・`copy`・`overlay`・`el`・`picker`（クリックで要素を選ぶ）・`restyle`・`wrapText`（文字を区切る）・`session`（開閉と Esc）・`button`・`parseWhen`（日付の読み取り）などは `src/_shared.js` にあり、呼んでいるソースにだけ差し込まれる。
 行頭の空白を削って変換するので、ソースに複数行の文字列は書かない。
 `copy-html-link.bookmarklet.js` だけは手書きで、直接編集する。
+
+`private/` は公開しないファイル置き場（.gitignore）。`private/route.json` があると、自分の経路の「通勤で言うと」が `private/install.html` に出る。
 
 ## 動かない場所
 

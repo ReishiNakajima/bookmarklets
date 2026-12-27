@@ -15,7 +15,7 @@
   {
     "file": "auto-redact.bookmarklet.js",
     "name": "スクショ前の自動墨塗り",
-    "category": "画面・操作",
+    "category": "セキュリティ",
     "description": "メールアドレス・電話番号・郵便番号・カード番号らしい文字と、指定した語をまとめて黒くする",
     "encoded": true
   },
@@ -87,6 +87,13 @@
     "name": "退勤カウントダウン",
     "category": "仕事",
     "description": "定時までの残り時間を隅に出す（もう一度押すと消える）",
+    "encoded": true
+  },
+  {
+    "file": "commute-read.bookmarklet.js",
+    "name": "通勤で言うと",
+    "category": "読む",
+    "description": "記事の長さを「どの駅まで読めるか」に直す（500字/分。所要時間は固定の目安）",
     "encoded": true
   },
   {
@@ -181,6 +188,13 @@
     "encoded": true
   },
   {
+    "file": "number-quiz.bookmarklet.js",
+    "name": "数字当てクイズ",
+    "category": "読む",
+    "description": "本文の数字を伏せる。予想してからクリックで開く（もう一度押すか Esc で終了）",
+    "encoded": true
+  },
+  {
     "file": "open-map.bookmarklet.js",
     "name": "Googleマップで開く",
     "category": "調べる",
@@ -204,7 +218,7 @@
   {
     "file": "password-gen.bookmarklet.js",
     "name": "パスワード生成",
-    "category": "画面・操作",
+    "category": "セキュリティ",
     "description": "強いパスワードを作ってコピー・入力欄に入れる（保存も送信もしない）",
     "encoded": true
   },
@@ -230,10 +244,24 @@
     "encoded": true
   },
   {
+    "file": "read-later.bookmarklet.js",
+    "name": "未来の自分へ",
+    "category": "仕事",
+    "description": "何日後かに読み直す予定を、ページの URL 入りで Google カレンダーに作る（保存は自分で押す）",
+    "encoded": true
+  },
+  {
     "file": "readable.bookmarklet.js",
     "name": "読みやすくする",
     "category": "読む",
     "description": "本文の文字を大きく、行間と幅を整える（もう一度押すと戻る）",
+    "encoded": true
+  },
+  {
+    "file": "red-sheet.bookmarklet.js",
+    "name": "赤シート",
+    "category": "読む",
+    "description": "選んだ語をすべて隠して、クリックで答え合わせ（語を選んで押すと追加。選ばずに押すと終了）",
     "encoded": true
   },
   {
@@ -297,6 +325,13 @@
     "name": "表の並べ替え",
     "category": "仕事",
     "description": "表の見出しをクリックすると並べ替える（もう一度押すか Esc で元の順に戻る）",
+    "encoded": true
+  },
+  {
+    "file": "third-party.bookmarklet.js",
+    "name": "通信先の見える化",
+    "category": "セキュリティ",
+    "description": "このページが読み込んだ外部の会社（ドメイン）と、保存データやフォームの送り先を一覧にする",
     "encoded": true
   },
   {

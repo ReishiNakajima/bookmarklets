@@ -86,7 +86,7 @@ const loadFavorites = () => {
     const favorites = loadFavorites();
     // 分類ごとのタブ。並びは build.mjs の CATEGORIES と同じ順
     const categories = [...new Set(entries.map(e => e.category || 'その他'))];
-    const order = ['コピー・送る', '読む', '調べる', '画面・操作', '仕事', '息抜き', 'あそび', '私用'];
+    const order = ['コピー・送る', '読む', '調べる', '画面・操作', '仕事', 'セキュリティ', '息抜き', 'あそび', '私用'];
     categories.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
     const names = ['★ お気に入り', ...categories];
     const inTab = (e, n) => n === 0 ? favorites.has(e.file) : (e.category || 'その他') === names[n];
