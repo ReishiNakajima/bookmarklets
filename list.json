@@ -1,0 +1,7 @@
+[
+  {
+    "file": "copy-html-link.bookmarklet.js",
+    "name": "HTMLリンクをコピー",
+    "description": "表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピーします（貼り付け先が対応していればリンク、無理なら HTML ソース）。"
+  }
+]

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブックマークレット</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.7 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem; }
+  h1 { font-size: 1.4rem; }
+  ul { list-style: none; padding: 0; }
+  li { border: 1px solid #8884; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .bm { display: inline-block; padding: .4rem .9rem; border-radius: 6px; background: #1a66d6; color: #fff; text-decoration: none; cursor: grab; }
+  button { font: inherit; padding: .35rem .9rem; border-radius: 6px; cursor: pointer; }
+  p { margin: .5rem 0 0; }
+  .sub { font-size: .875rem; opacity: .75; }
+</style>
+</head>
+<body>
+<h1>ブックマークレット</h1>
+<p>青いボタンをブックマークバーへドラッグすると追加できます（バーの表示は Ctrl+Shift+B、Mac は ⌘+Shift+B）。</p>
+<p class="sub">ドラッグできないとき（スマホなど）は「コピー」を押し、適当なページをブックマークしてから、その URL をコピーした内容に置き換えてください。</p>
+<ul id="list"><li>読み込み中…</li></ul>
+<p class="sub"><a href="https://github.com/ReishiNakajima/bookmarklets">GitHub でソースを見る</a></p>
+<script>
+const list = document.getElementById('list');
+
+const el = (tag, props) => Object.assign(document.createElement(tag), props);
+
+async function get(path) {
+  const res = await fetch(path, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${path}: ${res.status}`);
+  return res;
+}
+
+async function item({ file, name, description }) {
+  const li = el('li');
+  try {
+    // javascript: URL は実行時にパーセントデコードされるので、% だけ退避する
+    const url = (await (await get(file)).text()).trim().replace(/%/g, '%25');
+    const link = el('a', { className: 'bm', textContent: name });
+    link.setAttribute('href', url);
+    const button = el('button', { type: 'button', textContent: 'コピー' });
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        button.textContent = 'コピーしました';
+      } catch {
+        button.textContent = 'コピーできませんでした';
+      }
+      setTimeout(() => { button.textContent = 'コピー'; }, 1500);
+    };
+    const row = el('div', { className: 'row' });
+    row.append(link, button);
+    li.append(row, el('p', { textContent: description }));
+  } catch (e) {
+    li.textContent = `${name} を読み込めませんでした（${e.message}）`;
+  }
+  return li;
+}
+
+(async () => {
+  try {
+    const entries = await (await get('list.json')).json();
+    list.replaceChildren(...await Promise.all(entries.map(item)));
+  } catch (e) {
+    list.replaceChildren(el('li', { textContent: `一覧を読み込めませんでした（${e.message}）` }));
+  }
+})();
+</script>
+</body>
+</html>
