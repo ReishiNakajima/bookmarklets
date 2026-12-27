@@ -55,10 +55,24 @@
     "encoded": true
   },
   {
+    "file": "back-schedule.bookmarklet.js",
+    "name": "締切から逆算",
+    "category": "仕事・日程",
+    "description": "締切日と工程の日数から、各工程の開始日を営業日で出す",
+    "encoded": true
+  },
+  {
     "file": "bionic.bookmarklet.js",
     "name": "拾い読み補助",
     "category": "読みやすく",
     "description": "語の頭を太くして目で追いやすくする（英文向き）",
+    "encoded": true
+  },
+  {
+    "file": "biz-calendar.bookmarklet.js",
+    "name": "営業日カレンダー",
+    "category": "仕事・日程",
+    "description": "祝日・年末年始を除いた今月と来月の営業日数と残り",
     "encoded": true
   },
   {
@@ -174,6 +188,13 @@
     "encoded": true
   },
   {
+    "file": "check-all.bookmarklet.js",
+    "name": "チェックを一括",
+    "category": "仕事・表と入力",
+    "description": "ページのチェックボックスを全部付ける・外す・反転",
+    "encoded": true
+  },
+  {
     "file": "clean-url.bookmarklet.js",
     "name": "追跡なしURL",
     "category": "コピー",
@@ -265,6 +286,13 @@
     "encoded": true
   },
   {
+    "file": "csv-view.bookmarklet.js",
+    "name": "CSVを表で見る",
+    "category": "仕事・表と入力",
+    "description": "貼ったCSVやタブ区切りを表にして、表計算へ貼れる形でコピー",
+    "encoded": true
+  },
+  {
     "file": "dark-mode.bookmarklet.js",
     "name": "画面を暗くする",
     "category": "読みやすく",
@@ -283,6 +311,13 @@
     "name": "日付の抜き出し",
     "category": "読み解く",
     "description": "本文の日付がある文を一覧にする",
+    "encoded": true
+  },
+  {
+    "file": "date-picker.bookmarklet.js",
+    "name": "日程候補づくり",
+    "category": "仕事・日程",
+    "description": "カレンダーで日を選ぶと「1/5(火) 14:00〜15:00」の一覧ができる（土日祝は色分け）",
     "encoded": true
   },
   {
@@ -363,6 +398,13 @@
     "encoded": true
   },
   {
+    "file": "end-alarm.bookmarklet.js",
+    "name": "時刻アラーム",
+    "category": "仕事・時短",
+    "description": "「15:00に会議を終える」などの時刻に大きく知らせる（このタブを開いている間）",
+    "encoded": true
+  },
+  {
     "file": "exchange.bookmarklet.js",
     "name": "外貨を円に",
     "category": "旅行・おでかけ",
@@ -437,6 +479,13 @@
     "name": "文字の書体を調べる",
     "category": "ページ点検",
     "description": "マウスを乗せた文字の書体・大きさ・色を出す",
+    "encoded": true
+  },
+  {
+    "file": "form-backup.bookmarklet.js",
+    "name": "入力の退避と復元",
+    "category": "仕事・表と入力",
+    "description": "書きかけのフォームを保存し、消えたら戻す（このブラウザ内。パスワードやカードは除く）",
     "encoded": true
   },
   {
@@ -559,6 +608,13 @@
     "encoded": true
   },
   {
+    "file": "launcher.bookmarklet.js",
+    "name": "なんでも起動",
+    "category": "仕事・時短",
+    "description": "1つの入力欄から、検索・地図・メール検索・予定作成・新規ドキュメントなどを呼ぶ",
+    "encoded": true
+  },
+  {
     "file": "line-share.bookmarklet.js",
     "name": "LINEで送る",
     "category": "送る",
@@ -587,6 +643,13 @@
     "encoded": true
   },
   {
+    "file": "list-compare.bookmarklet.js",
+    "name": "リストの突き合わせ",
+    "category": "仕事・表と入力",
+    "description": "2つの名簿や番号一覧から、片方だけ・両方を出す",
+    "encoded": true
+  },
+  {
     "file": "load-time.bookmarklet.js",
     "name": "読み込みの速さ",
     "category": "開発・調査",
@@ -598,6 +661,13 @@
     "name": "メール文チェック",
     "category": "文章の仕事",
     "description": "選んだ文や入力欄の、二重敬語・添付忘れ・長すぎる文を指摘",
+    "encoded": true
+  },
+  {
+    "file": "mail-merge.bookmarklet.js",
+    "name": "差し込み文章",
+    "category": "仕事・表と入力",
+    "description": "ひな形の {見出し} に、表の行を1件ずつ差し込む",
     "encoded": true
   },
   {
@@ -626,6 +696,13 @@
     "name": "会議の値段",
     "category": "数字と時間",
     "description": "人数と時給から、会議にかかった金額を数え上げる",
+    "encoded": true
+  },
+  {
+    "file": "meeting-invite.bookmarklet.js",
+    "name": "会議の案内文",
+    "category": "仕事・日程",
+    "description": "件名・日時・URLを入れて案内文を作る（招待文を選んでから押すとURLやIDを拾う）",
     "encoded": true
   },
   {
@@ -713,6 +790,13 @@
     "encoded": true
   },
   {
+    "file": "open-links.bookmarklet.js",
+    "name": "リンクをまとめて開く",
+    "category": "仕事・時短",
+    "description": "選んだ範囲のリンクやURLを一度に開く",
+    "encoded": true
+  },
+  {
     "file": "open-map.bookmarklet.js",
     "name": "Googleマップで開く",
     "category": "調べる",
@@ -759,6 +843,13 @@
     "name": "パスワード生成",
     "category": "セキュリティ",
     "description": "強いパスワードを作ってコピー・入力欄に入れる（保存も送信もしない）",
+    "encoded": true
+  },
+  {
+    "file": "paste-fill.bookmarklet.js",
+    "name": "表から一括入力",
+    "category": "仕事・表と入力",
+    "description": "表計算の1行を貼り、入力欄に順番に流し込む（送信しない）",
     "encoded": true
   },
   {
@@ -972,6 +1063,13 @@
     "encoded": true
   },
   {
+    "file": "screen-pen.bookmarklet.js",
+    "name": "画面に書き込む",
+    "category": "仕事・時短",
+    "description": "会議や画面共有で、ページの上に線・矢印・囲みを描く",
+    "encoded": true
+  },
+  {
     "file": "secret-doc.bookmarklet.js",
     "name": "黒塗り公文書",
     "category": "演出",
@@ -1056,6 +1154,13 @@
     "encoded": true
   },
   {
+    "file": "spotlight.bookmarklet.js",
+    "name": "スポットライト",
+    "category": "仕事・時短",
+    "description": "画面共有で、マウスの周りだけを明るくする",
+    "encoded": true
+  },
+  {
     "file": "stay-search.bookmarklet.js",
     "name": "宿を比べる",
     "category": "旅行・おでかけ",
@@ -1112,10 +1217,24 @@
     "encoded": true
   },
   {
+    "file": "table-filter.bookmarklet.js",
+    "name": "表を絞り込む",
+    "category": "仕事・表と入力",
+    "description": "ページの表を、入力した語を含む行だけにする",
+    "encoded": true
+  },
+  {
     "file": "table-sort.bookmarklet.js",
     "name": "表の並べ替え",
     "category": "数字と時間",
     "description": "表の見出しをクリックすると並べ替える（もう一度押すか Esc で元の順に戻る）",
+    "encoded": true
+  },
+  {
+    "file": "table-total.bookmarklet.js",
+    "name": "表の列を合計",
+    "category": "仕事・表と入力",
+    "description": "表をクリックして、数字の列ごとの合計・平均を出す",
     "encoded": true
   },
   {
@@ -1172,6 +1291,13 @@
     "name": "Googleカレンダーへ",
     "category": "調べる",
     "description": "選択文から日付と時刻を読み取って予定の作成画面を開く（保存は自分で押す）",
+    "encoded": true
+  },
+  {
+    "file": "todo-add.bookmarklet.js",
+    "name": "ToDoに追加",
+    "category": "仕事・時短",
+    "description": "今のページ（と選択文）を作業ボードのToDoに入れる",
     "encoded": true
   },
   {
@@ -1319,6 +1445,13 @@
     "name": "並べ替え問題",
     "category": "勉強・語学",
     "description": "英文の語順を組み立てる",
+    "encoded": true
+  },
+  {
+    "file": "work-board.bookmarklet.js",
+    "name": "作業ボード",
+    "category": "仕事・時短",
+    "description": "ToDo・作業時間・日報をまとめた画面を開く",
     "encoded": true
   },
   {

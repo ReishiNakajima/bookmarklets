@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作業ボード</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.7 system-ui, sans-serif; max-width: 44rem; margin: 0 auto; padding: 1rem; }
+  h2 { font-size: 1.1rem; border-bottom: 2px solid #1a66d6; margin-top: 1.6rem; }
+  input, button, textarea { font: inherit; border-radius: 6px; border: 1px solid #8888; padding: .3rem .6rem; }
+  button { cursor: pointer; }
+  form { display: flex; flex-wrap: wrap; gap: .4rem; }
+  #title { flex: 1; min-width: 12rem; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; gap: .5rem; align-items: center; border-bottom: 1px solid #8884; padding: .3rem 0; }
+  li span { flex: 1; word-break: break-all; }
+  .late { color: #e53935; font-weight: bold; }
+  .done span { text-decoration: line-through; opacity: .6; }
+  textarea { width: 100%; box-sizing: border-box; height: 12rem; }
+  .sub { font-size: .85rem; opacity: .7; }
+</style>
+</head>
+<body>
+<h1>作業ボード</h1>
+<p class="sub">内容はこのブラウザの中にだけ保存され、どこにも送りません。<a href="./">ブックマークレット一覧</a></p>
+<h2>ToDo</h2>
+<form id="form">
+  <input id="title" placeholder="やること" required>
+  <input id="due" type="date" aria-label="期限">
+  <button>追加</button>
+</form>
+<ul id="todos"></ul>
+<button id="clear" type="button">完了したものを消す</button>
+<h2>今日の作業時間</h2>
+<p id="now"></p>
+<ul id="log"></ul>
+<h2>日報</h2>
+<button id="report" type="button">今日の分から作る</button>
+<button id="copy" type="button">コピー</button>
+<textarea id="text"></textarea>
+<h2>控え</h2>
+<button id="export" type="button">控えをコピー</button>
+<button id="import" type="button">控えから戻す</button>
+<script>
+const KEY = 'bm-work';
+const $ = id => document.getElementById(id);
+const load = () => {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && Array.isArray(d.todos) && Array.isArray(d.log)) return d;
+  } catch {}
+  return { todos: [], log: [] };
+};
+let data = load();
+const save = () => { localStorage.setItem(KEY, JSON.stringify(data)); draw(); };
+const day = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const hm = t => new Date(t).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
+const dur = ms => { const m = Math.round(ms / 60000); return m < 60 ? `${m}分` : `${Math.floor(m / 60)}時間${m % 60}分`; };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const btn = (label, onclick) => el('button', { type: 'button', textContent: label, onclick });
+const running = () => data.log.find(x => !x.end);
+const stop = () => { const r = running(); if (r) r.end = Date.now(); };
+const start = name => { stop(); data.log.push({ name, start: Date.now() }); save(); };
+const todayLog = () => data.log.filter(x => day(x.start) === day(Date.now()));
+const totals = () => {
+  const m = new Map();
+  for (const x of todayLog()) m.set(x.name, (m.get(x.name) || 0) + (x.end || Date.now()) - x.start);
+  return [...m];
+};
+function draw() {
+  const today = day(Date.now());
+  const sorted = [...data.todos].sort((a, b) => !!a.done - !!b.done || (a.due || '9999').localeCompare(b.due || '9999'));
+  $('todos').replaceChildren(...sorted.map(t => {
+    const check = el('input', { type: 'checkbox', checked: !!t.done, onchange: () => { t.done = check.checked ? Date.now() : 0; save(); } });
+    const label = el('span', {}, t.title);
+    if (t.link && /^https?:\/\//.test(t.link)) label.append(' ', el('a', { href: t.link, target: '_blank', rel: 'noopener', textContent: '開く' }));
+    const due = el('small', { className: !t.done && t.due && t.due <= today ? 'late' : '', textContent: t.due ? t.due.slice(5).replace('-', '/') : '' });
+    return el('li', { className: t.done ? 'done' : '' }, check, label, due, btn('計測', () => start(t.title)), btn('×', () => { data.todos = data.todos.filter(x => x !== t); save(); }));
+  }));
+  const r = running();
+  $('now').replaceChildren(r ? `計測中：${r.name}（${hm(r.start)}から ${dur(Date.now() - r.start)}） ` : '計測していません ', r ? btn('止める', () => { stop(); save(); }) : btn('別の作業を始める', () => { const n = prompt('作業の名前'); if (n) start(n); }));
+  $('log').replaceChildren(...totals().map(([name, ms]) => el('li', {}, el('span', { textContent: name }), el('b', { textContent: dur(ms) }), btn('再開', () => start(name)))));
+}
+$('form').onsubmit = e => {
+  e.preventDefault();
+  data.todos.push({ title: $('title').value.trim(), due: $('due').value, link: '' });
+  $('form').reset();
+  save();
+};
+$('clear').onclick = () => { if (confirm('完了したToDoを消します。元に戻せません。')) { data.todos = data.todos.filter(t => !t.done); save(); } };
+$('report').onclick = () => {
+  const today = day(Date.now());
+  const done = data.todos.filter(t => t.done && day(t.done) === today);
+  const left = data.todos.filter(t => !t.done);
+  const lines = xs => xs.length ? xs.join('\n') : '・なし';
+  $('text').value = `【日報】${today.replaceAll('-', '/')}\n\n■完了\n${lines(done.map(t => '・' + t.title))}\n\n■作業時間\n${lines(totals().map(([n, ms]) => `・${n}（${dur(ms)}）`))}\n\n■明日以降\n${lines(left.slice(0, 10).map(t => '・' + t.title + (t.due ? `（${t.due.slice(5).replace('-', '/')}まで）` : '')))}\n\n■所感\n`;
+};
+$('copy').onclick = () => navigator.clipboard.writeText($('text').value);
+$('export').onclick = async () => { await navigator.clipboard.writeText(JSON.stringify(data)); alert('控えをコピーしました。メモ帳などに貼って保存してください。'); };
+$('import').onclick = () => {
+  const raw = prompt('控えを貼ってください（今の内容は置き換わります）');
+  if (!raw) return;
+  try {
+    const d = JSON.parse(raw);
+    if (!Array.isArray(d.todos) || !Array.isArray(d.log)) throw 0;
+    data = d;
+    save();
+  } catch {
+    alert('控えとして読めませんでした');
+  }
+};
+// ブックマークレットから来た追加分。# の後ろはサーバーに送られない
+function takeHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  const title = (q.get('add') || '').trim().slice(0, 200);
+  if (!title) return;
+  history.replaceState(null, '', location.pathname);
+  data = load();
+  data.todos.push({ title, due: '', link: q.get('link') || '' });
+  save();
+}
+addEventListener('hashchange', takeHash);
+addEventListener('storage', () => { data = load(); draw(); });
+setInterval(() => { if (running()) draw(); }, 30000);
+draw();
+takeHash();
+</script>
+</body>
+</html>

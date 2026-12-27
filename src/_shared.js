@@ -506,3 +506,51 @@ function quiz(name, title, pairs, question) {
   };
   next();
 }
+// @fn holidays
+// 日本の祝日（現行の法律で計算。2022年以降向け）。キーは「月/日」
+function holidays(y) {
+  const map = new Map();
+  const add = (m, d, n) => map.set(m + '/' + d, n);
+  const monday = (m, nth) => 1 + (8 - new Date(y, m - 1, 1).getDay()) % 7 + (nth - 1) * 7;
+  const equinox = base => Math.floor(base + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4));
+  add(1, 1, '元日');
+  add(1, monday(1, 2), '成人の日');
+  add(2, 11, '建国記念の日');
+  add(2, 23, '天皇誕生日');
+  add(3, equinox(20.8431), '春分の日');
+  add(4, 29, '昭和の日');
+  add(5, 3, '憲法記念日');
+  add(5, 4, 'みどりの日');
+  add(5, 5, 'こどもの日');
+  add(7, monday(7, 3), '海の日');
+  add(8, 11, '山の日');
+  add(9, monday(9, 3), '敬老の日');
+  add(9, equinox(23.2488), '秋分の日');
+  add(10, monday(10, 2), 'スポーツの日');
+  add(11, 3, '文化の日');
+  add(11, 23, '勤労感謝の日');
+  const key = d => (d.getMonth() + 1) + '/' + d.getDate();
+  const base = [...map.keys()];
+  for (const k of base) {
+    const [m, d] = k.split('/').map(Number);
+    const t = new Date(y, m - 1, d);
+    if (t.getDay() !== 0) continue;
+    do t.setDate(t.getDate() + 1);
+    while (map.has(key(t)));
+    map.set(key(t), '振替休日');
+  }
+  for (const k of base) {
+    const [m, d] = k.split('/').map(Number);
+    const mid = new Date(y, m - 1, d + 1);
+    if (!map.has(key(mid)) && map.has(key(new Date(y, m - 1, d + 2))) && mid.getDay() !== 0) map.set(key(mid), '国民の休日');
+  }
+  return map;
+}
+// @fn dayLabel
+function dayLabel(d) {
+  return (d.getMonth() + 1) + '/' + d.getDate() + '(' + '日月火水木金土'[d.getDay()] + ')';
+}
+// @fn isOff
+function isOff(d) {
+  return d.getDay() % 6 === 0 || holidays(d.getFullYear()).has((d.getMonth() + 1) + '/' + d.getDate()) || (d.getMonth() === 11 && d.getDate() >= 29) || (d.getMonth() === 0 && d.getDate() <= 3);
+}
