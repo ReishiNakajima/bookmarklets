@@ -44,6 +44,18 @@
 | [boss](src/boss.js) | 上司が来た | ジョーク。表計算らしい画面にして動画も止める。Esc で戻る |
 | [countdown](src/countdown.js) | 年越しカウントダウン | ジョーク。新年までの時間を出し、0 で花火 |
 | [cat](src/cat.js) | 猫が来る | ジョーク。猫が歩き回る。もう一度押すと帰る |
+| [phrases](src/phrases.js) | 定型文 | よく使う文を入力欄に入れる。文は src/phrases.js を書き換える |
+| [sum-numbers](src/sum-numbers.js) | 数字の合計 | 選んだ範囲の合計・平均・件数・最大・最小 |
+| [date-calc](src/date-calc.js) | 日付計算 | 日付まで何日（営業日は土日だけ除く）、「30日後」がいつか |
+| [minutes](src/minutes.js) | 議事録ひな形 | 日付とページ名入りの枠をコピー |
+| [field-count](src/field-count.js) | 入力欄の文字数 | 書いている欄の字数を出し続ける |
+| [tidy-text](src/tidy-text.js) | 表記そろえ | 全角英数字・半角カナ・余分な空白を直してコピー |
+| [bubble-wrap](src/bubble-wrap.js) | プチプチ | 息抜き。緩衝材をつぶす |
+| [breathe](src/breathe.js) | 1分深呼吸 | 息抜き。丸に合わせて呼吸する |
+| [eye-exercise](src/eye-exercise.js) | 目の体操 | 息抜き。動く点を40秒追う |
+| [find-odd](src/find-odd.js) | 文字探し | 息抜き。すり替わった1字を探す |
+| [mole](src/mole.js) | モグラたたき | 息抜き。30秒 |
+| [cat-walk](src/cat-walk.js) | 猫の散歩 | 猫が下端を歩き続ける |
 
 パスワード生成は表示中のページの上で動くので、信用できないサイトでは使わない（ページ側のスクリプトに書き換えられる可能性がある）。
 
@@ -54,7 +66,7 @@
 3. push すると、数分で公開ページに反映される
 4. 登録済みのブックマークは自動では変わらないので、入れ直す
 
-`toast`（右下の通知）・`copy`・`overlay`・`el`・`picker`（クリックで要素を選ぶ）・`restyle`・`wrapText`（文字を区切る）は `src/_shared.js` にあり、呼んでいるソースにだけ差し込まれる。
+`toast`（右下の通知）・`copy`・`overlay`・`el`・`picker`（クリックで要素を選ぶ）・`restyle`・`wrapText`（文字を区切る）・`session`（開閉と Esc）・`button`・`parseWhen`（日付の読み取り）などは `src/_shared.js` にあり、呼んでいるソースにだけ差し込まれる。
 行頭の空白を削って変換するので、ソースに複数行の文字列は書かない。
 `copy-html-link.bookmarklet.js` だけは手書きで、直接編集する。
 

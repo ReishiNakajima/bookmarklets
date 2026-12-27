@@ -72,7 +72,7 @@ async function item({ file, name, description, encoded }) {
     const items = await Promise.all(entries.map(item));
     // 分類ごとのタブ。並びは list.json に出てくる分類を build.mjs の順で並べたもの
     const categories = [...new Set(entries.map(e => e.category || 'その他'))];
-    const order = ['コピー・送る', '読む', '調べる', '画面・操作', 'あそび', '私用'];
+    const order = ['コピー・送る', '読む', '調べる', '画面・操作', '仕事', '息抜き', 'あそび', '私用'];
     categories.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
     const tabs = categories.map(c => {
       const count = entries.filter(e => (e.category || 'その他') === c).length;

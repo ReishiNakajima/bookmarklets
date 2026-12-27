@@ -34,6 +34,27 @@
     "encoded": true
   },
   {
+    "file": "breathe.bookmarklet.js",
+    "name": "1分深呼吸",
+    "category": "息抜き",
+    "description": "丸の大きさに合わせて1分間呼吸する（Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "bubble-wrap.bookmarklet.js",
+    "name": "プチプチ",
+    "category": "息抜き",
+    "description": "画面が緩衝材になり、クリックやドラッグでつぶせる（Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "cat-walk.bookmarklet.js",
+    "name": "猫の散歩",
+    "category": "あそび",
+    "description": "猫がページの下端をずっと歩く。つつくと鳴く（もう一度押すか Esc で帰る）",
+    "encoded": true
+  },
+  {
     "file": "cat.bookmarklet.js",
     "name": "猫が来る",
     "category": "あそび",
@@ -69,6 +90,34 @@
     "encoded": true
   },
   {
+    "file": "date-calc.bookmarklet.js",
+    "name": "日付計算",
+    "category": "仕事",
+    "description": "選んだ日付まであと何日（営業日で何日）か、「30日後」がいつかを出す",
+    "encoded": true
+  },
+  {
+    "file": "eye-exercise.bookmarklet.js",
+    "name": "目の体操",
+    "category": "息抜き",
+    "description": "顔を動かさず、動く点を目で追う（40秒。Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "field-count.bookmarklet.js",
+    "name": "入力欄の文字数",
+    "category": "仕事",
+    "description": "書いている欄の文字数を隅に出し続ける（もう一度押すと終了）",
+    "encoded": true
+  },
+  {
+    "file": "find-odd.bookmarklet.js",
+    "name": "文字探し",
+    "category": "息抜き",
+    "description": "ページの中の1字が似た別の字にすり替わる。見つけてクリック（Esc で終了）",
+    "encoded": true
+  },
+  {
     "file": "highlight-words.bookmarklet.js",
     "name": "ページ内マーカー",
     "category": "読む",
@@ -80,6 +129,20 @@
     "name": "書き初め",
     "category": "あそび",
     "description": "画面が半紙になり、マウスや指で筆書きできる。画像で保存もできる（Esc で閉じる）",
+    "encoded": true
+  },
+  {
+    "file": "minutes.bookmarklet.js",
+    "name": "議事録ひな形",
+    "category": "仕事",
+    "description": "日付とページ名が入った議事録の枠をコピー",
+    "encoded": true
+  },
+  {
+    "file": "mole.bookmarklet.js",
+    "name": "モグラたたき",
+    "category": "息抜き",
+    "description": "ページのあちこちから出るモグラを30秒間たたく（Esc で終了）",
     "encoded": true
   },
   {
@@ -115,6 +178,13 @@
     "name": "パスワード生成",
     "category": "画面・操作",
     "description": "強いパスワードを作ってコピー・入力欄に入れる（保存も送信もしない）",
+    "encoded": true
+  },
+  {
+    "file": "phrases.bookmarklet.js",
+    "name": "定型文",
+    "category": "仕事",
+    "description": "よく使う文を選んで、入力中の欄に入れる（欄がなければコピー）",
     "encoded": true
   },
   {
@@ -185,6 +255,20 @@
     "name": "付箋",
     "category": "画面・操作",
     "description": "ページに付箋メモを貼る。同じページで押すとまた出る（もう一度押すと隠す）",
+    "encoded": true
+  },
+  {
+    "file": "sum-numbers.bookmarklet.js",
+    "name": "数字の合計",
+    "category": "仕事",
+    "description": "選んだ範囲の数字を拾って、合計・平均・件数を出す（クリックでコピー）",
+    "encoded": true
+  },
+  {
+    "file": "tidy-text.bookmarklet.js",
+    "name": "表記そろえ",
+    "category": "仕事",
+    "description": "選んだ文章の全角英数字・半角カナ・余分な空白を直してコピー",
     "encoded": true
   },
   {

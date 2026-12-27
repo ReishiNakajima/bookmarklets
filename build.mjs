@@ -17,7 +17,7 @@ const shared = read('src/_shared.js').split(/^\/\/ @fn /m).slice(1).map(block =>
 const shrink = code => code.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
 
 // タブの並び順。ソースの // @category はこのどれかにする
-const CATEGORIES = ['コピー・送る', '読む', '調べる', '画面・操作', 'あそび', '私用'];
+const CATEGORIES = ['コピー・送る', '読む', '調べる', '画面・操作', '仕事', '息抜き', 'あそび', '私用'];
 
 // @name / @desc を持たない手書きのもの（変換せず、一覧に載せるだけ）
 const handmade = [{
