@@ -26,6 +26,12 @@
 | [to-calendar](src/to-calendar.js) | Googleカレンダーへ | 選択文の日付・時刻を読み取って予定の作成画面を開く（保存は自分で押す） |
 | [page-qr](src/page-qr.js) | ページのQRコード | URL（選択文があればその文）の QR を画面に表示。外部に送らない |
 | [password-gen](src/password-gen.js) | パスワード生成 | 8〜64字のパスワードを作り、コピーや新規登録欄への入力ができる。保存も送信もしない |
+| [readable](src/readable.js) | 読みやすくする | 本文の文字を大きく、行間と幅を整える。もう一度押すと戻る |
+| [shiori](src/shiori.js) | しおり | 読んだ位置を覚え、同じページでもう一度押すと戻る（保存はそのサイトの localStorage） |
+| [multi-search](src/multi-search.js) | まとめて検索 | 選んだ語を Google・Wikipedia・Amazon・ヨドバシなどで調べるリンクを並べる |
+| [secret-doc](src/secret-doc.js) | 黒塗り公文書 | ジョーク。文章をランダムに墨塗りして判子を押す。もう一度押すと戻る |
+| [vacuum](src/vacuum.js) | 大掃除 | ジョーク。掃除機がマウスを追って吸い込む。Esc で元に戻る |
+| [breakout](src/breakout.js) | ブロック崩し | 今の画面の文章や画像を崩す。クリックで発射、Esc で元に戻る |
 
 パスワード生成は表示中のページの上で動くので、信用できないサイトでは使わない（ページ側のスクリプトに書き換えられる可能性がある）。
 
@@ -36,7 +42,7 @@
 3. push すると、数分で公開ページに反映される
 4. 登録済みのブックマークは自動では変わらないので、入れ直す
 
-`toast`（右下の通知）・`copy`・`overlay`・`el`・`picker`（クリックで要素を選ぶ）・`restyle` は `src/_shared.js` にあり、呼んでいるソースにだけ差し込まれる。
+`toast`（右下の通知）・`copy`・`overlay`・`el`・`picker`（クリックで要素を選ぶ）・`restyle`・`wrapText`（文字を区切る）は `src/_shared.js` にあり、呼んでいるソースにだけ差し込まれる。
 行頭の空白を削って変換するので、ソースに複数行の文字列は書かない。
 `copy-html-link.bookmarklet.js` だけは手書きで、直接編集する。
 

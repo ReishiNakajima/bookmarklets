@@ -11,6 +11,12 @@
     "encoded": true
   },
   {
+    "file": "breakout.bookmarklet.js",
+    "name": "ブロック崩し",
+    "description": "今の画面の文章や画像がブロックになる（クリックで発射、Esc で終了して元に戻る）",
+    "encoded": true
+  },
+  {
     "file": "copy-quote.bookmarklet.js",
     "name": "引用コピー",
     "description": "選択文に出典（タイトル・URL・閲覧日）を付けてコピー",
@@ -26,6 +32,12 @@
     "file": "highlight-words.bookmarklet.js",
     "name": "ページ内マーカー",
     "description": "空白で区切った複数の語を色分けして強調し、件数を表示（もう一度押すと解除）",
+    "encoded": true
+  },
+  {
+    "file": "multi-search.bookmarklet.js",
+    "name": "まとめて検索",
+    "description": "選んだ語を Google・Wikipedia・Amazon・ヨドバシなどで調べるリンクを並べる",
     "encoded": true
   },
   {
@@ -53,9 +65,21 @@
     "encoded": true
   },
   {
+    "file": "readable.bookmarklet.js",
+    "name": "読みやすくする",
+    "description": "本文の文字を大きく、行間と幅を整える（もう一度押すと戻る）",
+    "encoded": true
+  },
+  {
     "file": "remove-overlays.bookmarklet.js",
     "name": "じゃま者消し",
     "description": "追従ヘッダーや全面バナーをクリックで消す（Z で戻す、Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "secret-doc.bookmarklet.js",
+    "name": "黒塗り公文書",
+    "description": "文章をランダムに墨塗りして「部分開示」の判子を押す（もう一度押すと戻る）",
     "encoded": true
   },
   {
@@ -65,9 +89,21 @@
     "encoded": true
   },
   {
+    "file": "shiori.bookmarklet.js",
+    "name": "しおり",
+    "description": "読んだ位置を覚える。同じページでもう一度押すとそこへ戻る",
+    "encoded": true
+  },
+  {
     "file": "to-calendar.bookmarklet.js",
     "name": "Googleカレンダーへ",
     "description": "選択文から日付と時刻を読み取って予定の作成画面を開く（保存は自分で押す）",
+    "encoded": true
+  },
+  {
+    "file": "vacuum.bookmarklet.js",
+    "name": "大掃除",
+    "description": "掃除機がマウスを追って文字や画像を吸い込む（Esc で終了して元に戻る）",
     "encoded": true
   }
 ]

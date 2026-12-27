@@ -90,3 +90,44 @@ function restyle(node, styles) {
   for (const [k, v] of Object.entries(styles)) node.style.setProperty(k, v, 'important');
   return () => before === null ? node.removeAttribute('style') : node.setAttribute('style', before);
 }
+// @fn wrapText
+// 本文の文字を pattern の単位で span に分ける。inView なら画面に見えている分だけ。unwrap で元に戻す
+function wrapText(pattern, inView) {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let n; (n = walker.nextNode());) {
+    const p = n.parentElement;
+    if (!n.nodeValue.trim() || p.closest('script,style,noscript,textarea,select,svg,[data-bm-w]') || p.isContentEditable) continue;
+    if (inView) {
+      const r = p.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) continue;
+    }
+    nodes.push(n);
+  }
+  const spans = [];
+  for (const node of nodes) {
+    const frag = document.createDocumentFragment();
+    for (const part of node.nodeValue.match(pattern) || []) {
+      if (!part.trim()) {
+        frag.append(part);
+        continue;
+      }
+      const span = document.createElement('span');
+      span.setAttribute('data-bm-w', '');
+      span.textContent = part;
+      spans.push(span);
+      frag.append(span);
+    }
+    node.replaceWith(frag);
+  }
+  const unwrap = () => {
+    const parents = new Set();
+    for (const s of spans) {
+      if (!s.parentNode) continue;
+      parents.add(s.parentNode);
+      s.replaceWith(s.textContent);
+    }
+    parents.forEach(p => p.normalize());
+  };
+  return { spans, unwrap };
+}
