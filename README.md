@@ -2,11 +2,13 @@
 
 自分用のブックマークレット置き場。1ファイル = 1ブックマークレット。
 
-## 登録のしかた
+## 追加する
 
-[install.html](install.html) をブラウザで開き、ボタンをブックマークバーへドラッグする（バーは Ctrl+Shift+B で表示）。
+**<https://reishinakajima.github.io/bookmarklets/>**
 
-手で登録する場合は、ブックマークを新規作成して、URL 欄に `.bookmarklet.js` の中身（`javascript:` で始まる1行）を丸ごと貼る。
+開いたページの青いボタンを、ブックマークバーへドラッグする（バーは Ctrl+Shift+B で表示）。
+ドラッグできない環境では「コピー」を押し、ブックマークの URL 欄に貼る。
+手元のファイルから登録するときは [install.html](install.html) を開く。
 
 ## 収録
 
@@ -29,8 +31,9 @@
 ## 編集するとき
 
 1. `src/<名前>.js` を直す（新規は先頭に `// @name 表示名` と `// @desc 説明` を書く）
-2. `node build.mjs` で `.bookmarklet.js` と `install.html` を作り直す
-3. 登録済みのブックマークは自動では変わらないので、入れ直す
+2. `node build.mjs` で `.bookmarklet.js`・`install.html`・`list.json` を作り直し、上の表にも1行足す
+3. push すると、数分で公開ページに反映される
+4. 登録済みのブックマークは自動では変わらないので、入れ直す
 
 `toast`（右下の通知）・`copy`・`overlay`・`el` は `src/_shared.js` にあり、呼んでいるソースにだけ差し込まれる。
 行頭の空白を削って変換するので、ソースに複数行の文字列は書かない。

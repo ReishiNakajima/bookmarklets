@@ -1,4 +1,4 @@
-// src/*.js を1行のブックマークレットに変換し、install.html も作り直す。
+// src/*.js を1行のブックマークレットに変換し、install.html と list.json も作り直す。
 //   node build.mjs
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -16,11 +16,11 @@ const shared = read('src/_shared.js').split(/^\/\/ @fn /m).slice(1).map(block =>
 // 行頭の空白とコメントだけの行を落とす（ソースでは複数行の文字列を使わない）
 const shrink = code => code.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
 
-// @name / @desc を持たない手書きのもの（変換せず install.html に載せるだけ）
+// @name / @desc を持たない手書きのもの（変換せず、一覧に載せるだけ）
 const handmade = [{
   file: 'copy-html-link.bookmarklet.js',
   name: 'HTMLリンクをコピー',
-  desc: '表示中のページを「タイトル付き HTML リンク」としてコピー',
+  desc: '表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピー（貼り付け先が対応していればリンク、無理なら HTML ソース）',
 }];
 
 const built = readdirSync(fileURLToPath(new URL('src/', root)))
@@ -38,7 +38,7 @@ const built = readdirSync(fileURLToPath(new URL('src/', root)))
     const url = 'javascript:' + encodeURIComponent(code);
     const file = f.replace(/\.js$/, '.bookmarklet.js');
     write(file, url + '\n');
-    return { file, name: meta('name'), desc: meta('desc'), url };
+    return { file, name: meta('name'), desc: meta('desc'), url, encoded: true };
   });
 
 const all = [...handmade.map(h => ({ ...h, url: read(h.file).trim() })), ...built];
@@ -67,5 +67,8 @@ ${all.map(b => `<li><a href="${esc(b.url)}">${esc(b.name)}</a><p class="d">${esc
 </script>
 </html>
 `);
+
+// 公開ページ（index.html）が読む一覧。encoded は URL エンコード済みの印
+write('list.json', JSON.stringify(all.map(b => ({ file: b.file, name: b.name, description: b.desc, encoded: b.encoded })), null, 2) + '\n');
 
 for (const b of all) console.log(`${b.file}\t${b.url.length} 文字\t${b.name}`);

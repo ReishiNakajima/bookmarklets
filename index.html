@@ -34,11 +34,13 @@ async function get(path) {
   return res;
 }
 
-async function item({ file, name, description }) {
+async function item({ file, name, description, encoded }) {
   const li = el('li');
   try {
-    // javascript: URL は実行時にパーセントデコードされるので、% だけ退避する
-    const url = (await (await get(file)).text()).trim().replace(/%/g, '%25');
+    // javascript: URL は実行時にパーセントデコードされる。手書きのものは % だけ退避し、
+    // build.mjs でエンコード済みのものはそのまま使う
+    const source = (await (await get(file)).text()).trim();
+    const url = encoded ? source : source.replace(/%/g, '%25');
     const link = el('a', { className: 'bm', textContent: name });
     link.setAttribute('href', url);
     const button = el('button', { type: 'button', textContent: 'コピー' });

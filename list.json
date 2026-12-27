@@ -2,6 +2,66 @@
   {
     "file": "copy-html-link.bookmarklet.js",
     "name": "HTMLリンクをコピー",
-    "description": "表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピーします（貼り付け先が対応していればリンク、無理なら HTML ソース）。"
+    "description": "表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピー（貼り付け先が対応していればリンク、無理なら HTML ソース）"
+  },
+  {
+    "file": "copy-quote.bookmarklet.js",
+    "name": "引用コピー",
+    "description": "選択文に出典（タイトル・URL・閲覧日）を付けてコピー",
+    "encoded": true
+  },
+  {
+    "file": "count-chars.bookmarklet.js",
+    "name": "文字数と読む時間",
+    "description": "選択範囲（なければ本文）の文字数と、読む時間の目安を表示",
+    "encoded": true
+  },
+  {
+    "file": "highlight-words.bookmarklet.js",
+    "name": "ページ内マーカー",
+    "description": "空白で区切った複数の語を色分けして強調し、件数を表示（もう一度押すと解除）",
+    "encoded": true
+  },
+  {
+    "file": "open-map.bookmarklet.js",
+    "name": "Googleマップで開く",
+    "description": "選択した住所・店名を Google マップで検索（経路は地図側のボタンで調べる）",
+    "encoded": true
+  },
+  {
+    "file": "page-qr.bookmarklet.js",
+    "name": "ページのQRコード",
+    "description": "今の URL（選択文があれば選択文）の QR を画面に表示。外部には送らない",
+    "encoded": true
+  },
+  {
+    "file": "password-gen.bookmarklet.js",
+    "name": "パスワード生成",
+    "description": "強いパスワードを作ってコピー・入力欄に入れる（保存も送信もしない）",
+    "encoded": true
+  },
+  {
+    "file": "pip.bookmarklet.js",
+    "name": "小窓再生（PiP）",
+    "description": "ページ内で一番大きい動画を小窓に出す（もう一度押すと戻す）",
+    "encoded": true
+  },
+  {
+    "file": "remove-overlays.bookmarklet.js",
+    "name": "じゃま者消し",
+    "description": "追従ヘッダーや全面バナーをクリックで消す（Z で戻す、Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "send-to-memo.bookmarklet.js",
+    "name": "X風メモへ送る",
+    "description": "選択文・タイトル・URL を X風メモの入力欄に入れる（投稿は自分で押す）",
+    "encoded": true
+  },
+  {
+    "file": "to-calendar.bookmarklet.js",
+    "name": "Googleカレンダーへ",
+    "description": "選択文から日付と時刻を読み取って予定の作成画面を開く（保存は自分で押す）",
+    "encoded": true
   }
 ]
