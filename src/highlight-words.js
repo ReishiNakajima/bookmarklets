@@ -1,4 +1,5 @@
 // @name ページ内マーカー
+// @category 読む
 // @desc 空白で区切った複数の語を色分けして強調し、件数を表示（もう一度押すと解除）
 if (window.__bmMarkStop) {
   window.__bmMarkStop();

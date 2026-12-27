@@ -37,7 +37,7 @@
 
 ## 編集するとき
 
-1. `src/<名前>.js` を直す（新規は先頭に `// @name 表示名` と `// @desc 説明` を書く）
+1. `src/<名前>.js` を直す（新規は先頭に `// @name 表示名`・`// @category 分類`・`// @desc 説明` を書く。分類は `build.mjs` の `CATEGORIES` のどれか）
 2. `node build.mjs` で `.bookmarklet.js`・`install.html`・`list.json` を作り直し、上の表にも1行足す
 3. push すると、数分で公開ページに反映される
 4. 登録済みのブックマークは自動では変わらないので、入れ直す

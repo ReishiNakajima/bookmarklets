@@ -1,4 +1,5 @@
 // @name じゃま者消し
+// @category 画面・操作
 // @desc 追従ヘッダーや全面バナーをクリックで消す（Z で戻す、Esc で終了）
 const undo = [];
 const unlock = () => {

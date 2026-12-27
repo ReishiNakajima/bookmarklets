@@ -1,4 +1,5 @@
 // @name パスワード生成
+// @category 画面・操作
 // @desc 強いパスワードを作ってコピー・入力欄に入れる（保存も送信もしない）
 if (window.__bmPwStop) {
   window.__bmPwStop();

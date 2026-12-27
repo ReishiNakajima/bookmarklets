@@ -1,4 +1,5 @@
 // @name 大掃除
+// @category あそび
 // @desc 掃除機がマウスを追って文字や画像を吸い込む（Esc で終了して元に戻る）
 if (window.__bmVacuumStop) {
   window.__bmVacuumStop();

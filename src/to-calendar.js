@@ -1,4 +1,5 @@
 // @name Googleカレンダーへ
+// @category 調べる
 // @desc 選択文から日付と時刻を読み取って予定の作成画面を開く（保存は自分で押す）
 function parseWhen(raw, now) {
   // 全角の数字・記号を半角にそろえる

@@ -2,107 +2,125 @@
   {
     "file": "copy-html-link.bookmarklet.js",
     "name": "HTMLリンクをコピー",
+    "category": "コピー・送る",
     "description": "表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピー（貼り付け先が対応していればリンク、無理なら HTML ソース）"
   },
   {
     "file": "blackout.bookmarklet.js",
     "name": "墨塗り",
+    "category": "画面・操作",
     "description": "クリックした部分や選択した文字を黒く塗る（Z で戻す、Esc で終了。見た目だけの加工）",
     "encoded": true
   },
   {
     "file": "breakout.bookmarklet.js",
     "name": "ブロック崩し",
+    "category": "あそび",
     "description": "今の画面の文章や画像がブロックになる（クリックで発射、Esc で終了して元に戻る）",
     "encoded": true
   },
   {
     "file": "copy-quote.bookmarklet.js",
     "name": "引用コピー",
+    "category": "コピー・送る",
     "description": "選択文に出典（タイトル・URL・閲覧日）を付けてコピー",
     "encoded": true
   },
   {
     "file": "count-chars.bookmarklet.js",
     "name": "文字数と読む時間",
+    "category": "読む",
     "description": "選択範囲（なければ本文）の文字数と、読む時間の目安を表示",
     "encoded": true
   },
   {
     "file": "highlight-words.bookmarklet.js",
     "name": "ページ内マーカー",
+    "category": "読む",
     "description": "空白で区切った複数の語を色分けして強調し、件数を表示（もう一度押すと解除）",
     "encoded": true
   },
   {
     "file": "multi-search.bookmarklet.js",
     "name": "まとめて検索",
+    "category": "調べる",
     "description": "選んだ語を Google・Wikipedia・Amazon・ヨドバシなどで調べるリンクを並べる",
     "encoded": true
   },
   {
     "file": "open-map.bookmarklet.js",
     "name": "Googleマップで開く",
+    "category": "調べる",
     "description": "選択した住所・店名を Google マップで検索（経路は地図側のボタンで調べる）",
     "encoded": true
   },
   {
     "file": "page-qr.bookmarklet.js",
     "name": "ページのQRコード",
+    "category": "コピー・送る",
     "description": "今の URL（選択文があれば選択文）の QR を画面に表示。外部には送らない",
     "encoded": true
   },
   {
     "file": "password-gen.bookmarklet.js",
     "name": "パスワード生成",
+    "category": "画面・操作",
     "description": "強いパスワードを作ってコピー・入力欄に入れる（保存も送信もしない）",
     "encoded": true
   },
   {
     "file": "pip.bookmarklet.js",
     "name": "小窓再生（PiP）",
+    "category": "画面・操作",
     "description": "ページ内で一番大きい動画を小窓に出す（もう一度押すと戻す）",
     "encoded": true
   },
   {
     "file": "readable.bookmarklet.js",
     "name": "読みやすくする",
+    "category": "読む",
     "description": "本文の文字を大きく、行間と幅を整える（もう一度押すと戻る）",
     "encoded": true
   },
   {
     "file": "remove-overlays.bookmarklet.js",
     "name": "じゃま者消し",
+    "category": "画面・操作",
     "description": "追従ヘッダーや全面バナーをクリックで消す（Z で戻す、Esc で終了）",
     "encoded": true
   },
   {
     "file": "secret-doc.bookmarklet.js",
     "name": "黒塗り公文書",
+    "category": "あそび",
     "description": "文章をランダムに墨塗りして「部分開示」の判子を押す（もう一度押すと戻る）",
     "encoded": true
   },
   {
     "file": "send-to-memo.bookmarklet.js",
     "name": "X風メモへ送る",
+    "category": "私用",
     "description": "選択文・タイトル・URL を X風メモの入力欄に入れる（投稿は自分で押す）",
     "encoded": true
   },
   {
     "file": "shiori.bookmarklet.js",
     "name": "しおり",
+    "category": "読む",
     "description": "読んだ位置を覚える。同じページでもう一度押すとそこへ戻る",
     "encoded": true
   },
   {
     "file": "to-calendar.bookmarklet.js",
     "name": "Googleカレンダーへ",
+    "category": "調べる",
     "description": "選択文から日付と時刻を読み取って予定の作成画面を開く（保存は自分で押す）",
     "encoded": true
   },
   {
     "file": "vacuum.bookmarklet.js",
     "name": "大掃除",
+    "category": "あそび",
     "description": "掃除機がマウスを追って文字や画像を吸い込む（Esc で終了して元に戻る）",
     "encoded": true
   }

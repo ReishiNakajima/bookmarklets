@@ -16,10 +16,14 @@ const shared = read('src/_shared.js').split(/^\/\/ @fn /m).slice(1).map(block =>
 // 行頭の空白とコメントだけの行を落とす（ソースでは複数行の文字列を使わない）
 const shrink = code => code.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
 
+// タブの並び順。ソースの // @category はこのどれかにする
+const CATEGORIES = ['コピー・送る', '読む', '調べる', '画面・操作', 'あそび', '私用'];
+
 // @name / @desc を持たない手書きのもの（変換せず、一覧に載せるだけ）
 const handmade = [{
   file: 'copy-html-link.bookmarklet.js',
   name: 'HTMLリンクをコピー',
+  category: 'コピー・送る',
   desc: '表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピー（貼り付け先が対応していればリンク、無理なら HTML ソース）',
 }];
 
@@ -45,7 +49,9 @@ const built = readdirSync(fileURLToPath(new URL('src/', root)))
     const url = 'javascript:' + encodeURIComponent(code);
     const file = f.replace(/\.js$/, '.bookmarklet.js');
     write(file, url + '\n');
-    return { file, name: meta('name'), desc: meta('desc'), url, encoded: true };
+    const category = meta('category');
+    if (!CATEGORIES.includes(category)) throw new Error(`${f}: 分類「${category}」は CATEGORIES にありません`);
+    return { file, name: meta('name'), category, desc: meta('desc'), url, encoded: true };
   });
 
 const all = [...handmade.map(h => ({ ...h, url: read(h.file).trim() })), ...built];
@@ -61,13 +67,25 @@ write('install.html', `<!doctype html>
   li { margin: 14px 0; }
   a { display: inline-block; padding: 4px 14px; border: 1px solid #888; border-radius: 6px; text-decoration: none; }
   p.d { margin: 2px 0 0; color: #666; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #888; }
+  nav button { font: inherit; padding: 4px 12px; cursor: pointer; border: 1px solid #888; border-bottom: 0; border-radius: 6px 6px 0 0; background: #eee; color: #000; }
+  nav button[aria-selected=true] { background: #1a66d6; border-color: #1a66d6; color: #fff; }
 </style>
 <h1>ブックマークレット登録</h1>
 <p>ボタンをブックマークバーへドラッグすると登録できます（バーは Ctrl+Shift+B で表示）。</p>
-<ul>
-${all.map(b => `<li><a href="${esc(b.url)}">${esc(b.name)}</a><p class="d">${esc(b.desc)}</p></li>`).join('\n')}
-</ul>
+<nav role="tablist">${CATEGORIES.map(c => `<button type="button" role="tab">${esc(c)}</button>`).join('')}</nav>
+${CATEGORIES.map(c => `<ul>
+${all.filter(b => b.category === c).map(b => `<li><a href="${esc(b.url)}">${esc(b.name)}</a><p class="d">${esc(b.desc)}</p></li>`).join('\n')}
+</ul>`).join('\n')}
 <script>
+  const tabs = [...document.querySelectorAll('nav button')];
+  const lists = [...document.querySelectorAll('ul')];
+  const select = n => {
+    tabs.forEach((t, i) => t.setAttribute('aria-selected', i === n));
+    lists.forEach((l, i) => { l.hidden = i !== n; });
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => { history.replaceState(null, '', '#' + i); select(i); }));
+  select(Number(location.hash.slice(1)) in tabs ? Number(location.hash.slice(1)) : 0);
   for (const a of document.querySelectorAll('a')) {
     a.addEventListener('click', e => { e.preventDefault(); alert('ブックマークバーへドラッグしてください'); });
   }
@@ -76,6 +94,6 @@ ${all.map(b => `<li><a href="${esc(b.url)}">${esc(b.name)}</a><p class="d">${esc
 `);
 
 // 公開ページ（index.html）が読む一覧。encoded は URL エンコード済みの印
-write('list.json', JSON.stringify(all.map(b => ({ file: b.file, name: b.name, description: b.desc, encoded: b.encoded })), null, 2) + '\n');
+write('list.json', JSON.stringify(all.map(b => ({ file: b.file, name: b.name, category: b.category, description: b.desc, encoded: b.encoded })), null, 2) + '\n');
 
 for (const b of all) console.log(`${b.file}\t${b.url.length} 文字\t${b.name}`);

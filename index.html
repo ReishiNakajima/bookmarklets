@@ -15,12 +15,16 @@
   button { font: inherit; padding: .35rem .9rem; border-radius: 6px; cursor: pointer; }
   p { margin: .5rem 0 0; }
   .sub { font-size: .875rem; opacity: .75; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid #8886; }
+  nav button { border: 1px solid #8886; border-bottom: 0; border-radius: 8px 8px 0 0; background: transparent; }
+  nav button[aria-selected=true] { background: #1a66d6; border-color: #1a66d6; color: #fff; }
 </style>
 </head>
 <body>
 <h1>ブックマークレット</h1>
 <p>青いボタンをブックマークバーへドラッグすると追加できます（バーの表示は Ctrl+Shift+B、Mac は ⌘+Shift+B）。</p>
 <p class="sub">ドラッグできないとき（スマホなど）は「コピー」を押し、適当なページをブックマークしてから、その URL をコピーした内容に置き換えてください。</p>
+<nav id="tabs" role="tablist"></nav>
 <ul id="list"><li>読み込み中…</li></ul>
 <p class="sub"><a href="https://github.com/ReishiNakajima/bookmarklets">GitHub でソースを見る</a></p>
 <script>
@@ -65,7 +69,29 @@ async function item({ file, name, description, encoded }) {
 (async () => {
   try {
     const entries = await (await get('list.json')).json();
-    list.replaceChildren(...await Promise.all(entries.map(item)));
+    const items = await Promise.all(entries.map(item));
+    // 分類ごとのタブ。並びは list.json に出てくる分類を build.mjs の順で並べたもの
+    const categories = [...new Set(entries.map(e => e.category || 'その他'))];
+    const order = ['コピー・送る', '読む', '調べる', '画面・操作', 'あそび', '私用'];
+    categories.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+    const tabs = categories.map(c => {
+      const count = entries.filter(e => (e.category || 'その他') === c).length;
+      const tab = el('button', { type: 'button', textContent: `${c}（${count}）` });
+      tab.setAttribute('role', 'tab');
+      return tab;
+    });
+    const select = n => {
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === n));
+      list.replaceChildren(...items.filter((_, i) => (entries[i].category || 'その他') === categories[n]));
+    };
+    // 再読み込みしても同じタブになるように、番号を URL の # に残す
+    tabs.forEach((t, i) => t.addEventListener('click', () => {
+      history.replaceState(null, '', `#${i}`);
+      select(i);
+    }));
+    document.getElementById('tabs').replaceChildren(...tabs);
+    const n = Number(location.hash.slice(1));
+    select(categories[n] ? n : 0);
   } catch (e) {
     list.replaceChildren(el('li', { textContent: `一覧を読み込めませんでした（${e.message}）` }));
   }

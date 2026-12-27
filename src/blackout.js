@@ -1,4 +1,5 @@
 // @name 墨塗り
+// @category 画面・操作
 // @desc クリックした部分や選択した文字を黒く塗る（Z で戻す、Esc で終了。見た目だけの加工）
 const undo = [];
 const BLACK = { background: '#000', color: '#000', '-webkit-text-fill-color': '#000', 'text-shadow': 'none' };

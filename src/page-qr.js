@@ -1,4 +1,5 @@
 // @name ページのQRコード
+// @category コピー・送る
 // @desc 今の URL（選択文があれば選択文）の QR を画面に表示。外部には送らない
 // バイトモード・誤り訂正 M（入りきらなければ L）・型番 1〜40
 function qrMatrix(text) {

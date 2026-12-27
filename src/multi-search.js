@@ -1,4 +1,5 @@
 // @name まとめて検索
+// @category 調べる
 // @desc 選んだ語を Google・Wikipedia・Amazon・ヨドバシなどで調べるリンクを並べる
 if (window.__bmSearchStop) {
   window.__bmSearchStop();
