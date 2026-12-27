@@ -1,5 +1,5 @@
 // @name 未来の自分へ
-// @category 仕事
+// @category あとで読む
 // @desc 何日後かに読み直す予定を、ページの URL 入りで Google カレンダーに作る（保存は自分で押す）
 const input = prompt('何日後に読み直しますか', '7');
 if (input === null) return;

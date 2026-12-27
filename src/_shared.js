@@ -377,3 +377,63 @@ function baseDomain(host) {
   const n = /^(co|ne|or|ac|go|ad|ed|gr|lg|com|net|org|gov|edu)\.[a-z]{2}$/.test(p.slice(-2).join('.')) ? 3 : 2;
   return p.slice(-n).join('.');
 }
+
+// @fn panel
+// 右上の小窓。もう一度押すか Esc で閉じる。中身は body に足す
+function panel(name, title, width = 320) {
+  const s = session(name);
+  if (!s) return null;
+  const box = el('div', 'position:fixed;right:16px;top:16px;width:' + width + 'px;max-width:92vw;max-height:85vh;overflow:auto;box-sizing:border-box;background:#fff;color:#000;border:1px solid #888;border-radius:10px;padding:10px 12px;font:14px/1.6 sans-serif;text-align:left;box-shadow:0 4px 20px rgba(0,0,0,.3)');
+  const body = el('div');
+  const foot = el('div', 'margin-top:6px');
+  foot.append(button('閉じる', s.stop));
+  box.append(el('div', 'font-weight:bold;margin-bottom:6px', title), body, foot);
+  s.root.append(box);
+  return { ...s, box, body, foot };
+}
+// @fn copyButton
+function copyButton(label, getText) {
+  return button(label, async () => {
+    await copy(getText());
+    toast('コピーしました');
+  });
+}
+// @fn pageStyle
+// ページ全体に CSS を足し、外す関数を返す（<style> を止めるサイトでも効く）
+function pageStyle(css) {
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  return () => {
+    document.adoptedStyleSheets = document.adoptedStyleSheets.filter(x => x !== sheet);
+  };
+}
+// @fn field
+function field(placeholder, value, width) {
+  const i = el('input', 'margin:3px 6px 0 0;padding:4px 6px;box-sizing:border-box;border:1px solid #888;border-radius:6px;background:#fff;color:#000;font:14px sans-serif;width:' + (width || '100%'));
+  i.placeholder = placeholder;
+  i.value = value || '';
+  return i;
+}
+// @fn loop
+// 毎フレーム呼ぶ。止める関数を返す
+function loop(f) {
+  let id = 0;
+  let last = 0;
+  const tick = now => {
+    f(Math.min(0.05, (now - last) / 1000 || 0), now / 1000);
+    last = now;
+    id = requestAnimationFrame(tick);
+  };
+  id = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(id);
+}
+// @fn canvas
+// 画面いっぱいの絵を描く面（クリックは下に通す）
+function canvas(root) {
+  const c = el('canvas', 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none');
+  c.width = innerWidth;
+  c.height = innerHeight;
+  root.append(c);
+  return { c, g: c.getContext('2d') };
+}

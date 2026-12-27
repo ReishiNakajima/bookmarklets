@@ -1,5 +1,5 @@
 // @name タイピング練習
-// @category あそび
+// @category ゲーム
 // @desc 今のページの文章がお題。最大5問を打ち終えるまでの速さを測る（Esc で終了）
 if (window.__bmTypeStop) {
   window.__bmTypeStop();

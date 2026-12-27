@@ -1,5 +1,5 @@
 // @name 読みやすくする
-// @category 読む
+// @category 読みやすく
 // @desc 本文の文字を大きく、行間と幅を整える（もう一度押すと戻る）
 if (window.__bmReadStop) {
   window.__bmReadStop();

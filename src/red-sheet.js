@@ -1,5 +1,5 @@
 // @name 赤シート
-// @category 読む
+// @category 読み解く
 // @desc 選んだ語をすべて隠して、クリックで答え合わせ（語を選んで押すと追加。選ばずに押すと終了）
 const picked = getSelection().toString().trim();
 if (window.__bm_redsheet && !picked) {

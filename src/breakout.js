@@ -1,5 +1,5 @@
 // @name ブロック崩し
-// @category あそび
+// @category ゲーム
 // @desc 今の画面の文章や画像がブロックになる（クリックで発射、Esc で終了して元に戻る）
 if (window.__bmBreakStop) {
   window.__bmBreakStop();

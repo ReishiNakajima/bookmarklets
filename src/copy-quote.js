@@ -1,5 +1,5 @@
 // @name 引用コピー
-// @category コピー・送る
+// @category コピー
 // @desc 選択文に出典（タイトル・URL・閲覧日）を付けてコピー
 const sel = getSelection().toString().trim();
 const d = new Date();

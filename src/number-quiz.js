@@ -1,5 +1,5 @@
 // @name 数字当てクイズ
-// @category 読む
+// @category 読み解く
 // @desc 本文の数字を伏せる。予想してからクリックで開く（もう一度押すか Esc で終了）
 const s = session('numquiz');
 if (!s) return;

@@ -1,5 +1,5 @@
 // @name RPG会話
-// @category あそび
+// @category ゲーム
 // @desc 本文がゲームの会話ウィンドウに1文ずつ出る（クリックで次へ、Esc で終了）
 if (window.__bmRpgStop) {
   window.__bmRpgStop();

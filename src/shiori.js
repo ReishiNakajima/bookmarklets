@@ -1,5 +1,5 @@
 // @name しおり
-// @category 読む
+// @category あとで読む
 // @desc 読んだ位置を覚える。同じページでもう一度押すとそこへ戻る
 if (window.__bmShioriStop) {
   window.__bmShioriStop();

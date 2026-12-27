@@ -1,5 +1,5 @@
 // @name 文字探し
-// @category 息抜き
+// @category ゲーム
 // @desc ページの中の1字が似た別の字にすり替わる。見つけてクリック（Esc で終了）
 const s = session('odd');
 if (!s) return;

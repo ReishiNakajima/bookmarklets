@@ -1,0 +1,1 @@
+javascript:void%20(async()%3D%3E%7B%0Aconst%20text%20%3D%20(getSelection().toString().trim()%20%7C%7C%20document.title).slice(0%2C%20100)%3B%0Awindow.open('https%3A%2F%2Fx.com%2Fintent%2Fpost%3Ftext%3D'%20%2B%20encodeURIComponent(text)%20%2B%20'%26url%3D'%20%2B%20encodeURIComponent(location.href)%2C%20'_blank'%2C%20'noopener')%3B%0A%7D)()%3B

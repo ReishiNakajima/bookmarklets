@@ -1,5 +1,5 @@
 // @name 猫が来る
-// @category あそび
+// @category ネコ
 // @desc 猫が画面を歩き回り、ときどき文章の上で寝る。つつくと逃げる（もう一度押すと帰る）
 if (window.__bmCatStop) {
   window.__bmCatStop();

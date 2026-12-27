@@ -1,5 +1,5 @@
 // @name 猫の散歩
-// @category あそび
+// @category ネコ
 // @desc 猫がページの下端を散歩する。ときどき座る・毛づくろい・昼寝。つつくと鳴く（もう一度押すか Esc で帰る）
 const s = session('catwalk');
 if (!s) return;

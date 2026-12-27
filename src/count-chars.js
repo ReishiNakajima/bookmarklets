@@ -1,5 +1,5 @@
 // @name 文字数と読む時間
-// @category 読む
+// @category 読み解く
 // @desc 選択範囲（なければ本文）の文字数と、読む時間の目安を表示
 const sel = getSelection().toString();
 let text = sel;

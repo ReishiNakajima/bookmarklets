@@ -1,5 +1,5 @@
 // @name 入力欄の文字数
-// @category 仕事
+// @category 文章の仕事
 // @desc 書いている欄の文字数を隅に出し続ける（もう一度押すと終了）
 const s = session('count');
 if (!s) return;

@@ -17,13 +17,13 @@ const shared = read('src/_shared.js').split(/^\/\/ @fn /m).slice(1).map(block =>
 const shrink = code => code.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
 
 // タブの並び順。ソースの // @category はこのどれかにする
-const CATEGORIES = ['コピー・送る', '読む', '調べる', '画面・操作', '仕事', 'セキュリティ', '息抜き', 'あそび', '私用'];
+const CATEGORIES = ['コピー', '送る', '読みやすく', '読み解く', 'あとで読む', '調べる', '画面の片付け', '画像・動画', '文章の仕事', '数字と時間', 'セキュリティ', 'ページ点検', '息抜き', 'ゲーム', '演出', 'ネコ', '私用'];
 
 // @name / @desc を持たない手書きのもの（変換せず、一覧に載せるだけ）
 const handmade = [{
   file: 'copy-html-link.bookmarklet.js',
   name: 'HTMLリンクをコピー',
-  category: 'コピー・送る',
+  category: 'コピー',
   desc: '表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピー（貼り付け先が対応していればリンク、無理なら HTML ソース）',
 }];
 
@@ -32,7 +32,9 @@ const compile = src => {
   const calls = (code, name) => new RegExp('(?<!function )\\b' + name + '\\(').test(code);
   let used = [];
   for (let text = src, more = true; more;) {
-    const add = shared.filter(s => !used.includes(s) && calls(text, s.name));
+    // ソースが同じ名前を自分で定義していれば、共通部品は入れない
+    const own = name => new RegExp('\\b(const|let|var|function) ' + name + '\\b').test(src);
+    const add = shared.filter(s => !used.includes(s) && !own(s.name) && calls(text, s.name));
     used = [...used, ...add];
     text += add.map(s => s.code).join('\n');
     more = add.length > 0;

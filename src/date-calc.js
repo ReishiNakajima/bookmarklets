@@ -1,5 +1,5 @@
 // @name 日付計算
-// @category 仕事
+// @category 数字と時間
 // @desc 選んだ日付まであと何日（営業日で何日）か、「30日後」がいつかを出す
 function calcDate(raw, now) {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());

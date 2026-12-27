@@ -1,5 +1,5 @@
 // @name 付箋
-// @category 画面・操作
+// @category 画面の片付け
 // @desc ページに付箋メモを貼る。同じページで押すとまた出る（もう一度押すと隠す）
 if (window.__bmStickyStop) {
   window.__bmStickyStop();

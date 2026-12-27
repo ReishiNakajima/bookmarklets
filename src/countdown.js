@@ -1,5 +1,5 @@
 // @name 年越しカウントダウン
-// @category あそび
+// @category 演出
 // @desc 新年まであと何秒かを表示し、0 になると花火が上がる（クリックでも打ち上がる。Esc で閉じる）
 if (window.__bmYearStop) {
   window.__bmYearStop();

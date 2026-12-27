@@ -1,5 +1,5 @@
 // @name エサと毛糸玉
-// @category あそび
+// @category ネコ
 // @desc 好きな場所にエサや毛糸玉を置くと、猫が食べに来たり転がして遊んだりする（Esc で終了）
 const s = session('catfood');
 if (!s) return;

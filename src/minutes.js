@@ -1,5 +1,5 @@
 // @name 議事録ひな形
-// @category 仕事
+// @category 文章の仕事
 // @desc 日付とページ名が入った議事録の枠をコピー
 const d = new Date();
 const date = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + '日月火水木金土'[d.getDay()] + '）';

@@ -1,5 +1,5 @@
 // @name 上司が来た
-// @category あそび
+// @category 演出
 // @desc 画面が一瞬で表計算らしい画面になり、動画や音も止まる（Esc で戻る）
 if (window.__bmBossStop) {
   window.__bmBossStop();

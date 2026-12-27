@@ -1,5 +1,5 @@
 // @name 書き初め
-// @category あそび
+// @category 演出
 // @desc 画面が半紙になり、マウスや指で筆書きできる。画像で保存もできる（Esc で閉じる）
 if (window.__bmFudeStop) {
   window.__bmFudeStop();

@@ -1,0 +1,1 @@
+javascript:void%20(async()%3D%3E%7B%0Aconst%20sel%20%3D%20getSelection().toString().trim().slice(0%2C%20800)%3B%0Alocation.href%20%3D%20'mailto%3A%3Fsubject%3D'%20%2B%20encodeURIComponent(document.title)%20%2B%20'%26body%3D'%20%2B%20encodeURIComponent((sel%20%3F%20sel%20%2B%20'%5Cn%5Cn'%20%3A%20'')%20%2B%20location.href)%3B%0A%7D)()%3B

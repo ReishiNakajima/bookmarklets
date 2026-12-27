@@ -1,0 +1,1 @@
+javascript:void%20(async()%3D%3E%7B%0Aconst%20q%20%3D%20getSelection().toString().trim()%20%7C%7C%20prompt('%E8%AA%BF%E3%81%B9%E3%82%8B%E8%A8%80%E8%91%89'%2C%20'')%3B%0Aif%20(q)%20window.open('https%3A%2F%2Fwww.weblio.jp%2Fcontent%2F'%20%2B%20encodeURIComponent(q.slice(0%2C%2080))%2C%20'_blank'%2C%20'noopener')%3B%0A%7D)()%3B

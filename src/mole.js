@@ -1,5 +1,5 @@
 // @name モグラたたき
-// @category 息抜き
+// @category ゲーム
 // @desc ページのあちこちから出るモグラを30秒間たたく（Esc で終了）
 const s = session('mole');
 if (!s) return;

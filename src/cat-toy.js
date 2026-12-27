@@ -1,5 +1,5 @@
 // @name 猫じゃらし
-// @category あそび
+// @category ネコ
 // @desc マウスの先のおもちゃを猫が追って飛びつく（もう一度押すか Esc で終了）
 const s = session('cattoy');
 if (!s) return;

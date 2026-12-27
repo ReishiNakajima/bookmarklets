@@ -1,5 +1,5 @@
 // @name 黒塗り公文書
-// @category あそび
+// @category 演出
 // @desc 文章をランダムに墨塗りして「部分開示」の判子を押す（もう一度押すと戻る）
 if (window.__bmSecretStop) {
   window.__bmSecretStop();

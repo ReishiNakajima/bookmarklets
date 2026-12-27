@@ -1,5 +1,5 @@
 // @name 小窓再生（PiP）
-// @category 画面・操作
+// @category 画像・動画
 // @desc ページ内で一番大きい動画を小窓に出す（もう一度押すと戻す）
 if (document.pictureInPictureElement) {
   await document.exitPictureInPicture();

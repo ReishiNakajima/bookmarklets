@@ -1,5 +1,5 @@
 // @name 表記そろえ
-// @category 仕事
+// @category 文章の仕事
 // @desc 選んだ文章の全角英数字・半角カナ・余分な空白を直してコピー
 function tidy(s) {
   return s

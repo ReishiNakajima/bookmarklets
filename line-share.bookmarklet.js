@@ -1,0 +1,1 @@
+javascript:void%20(async()%3D%3E%7B%0Awindow.open('https%3A%2F%2Fsocial-plugins.line.me%2Flineit%2Fshare%3Furl%3D'%20%2B%20encodeURIComponent(location.href)%2C%20'_blank'%2C%20'noopener')%3B%0A%7D)()%3B

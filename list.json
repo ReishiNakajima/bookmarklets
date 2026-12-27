@@ -2,8 +2,22 @@
   {
     "file": "copy-html-link.bookmarklet.js",
     "name": "HTMLリンクをコピー",
-    "category": "コピー・送る",
+    "category": "コピー",
     "description": "表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピー（貼り付け先が対応していればリンク、無理なら HTML ソース）"
+  },
+  {
+    "file": "ab-repeat.bookmarklet.js",
+    "name": "区間リピート",
+    "category": "画像・動画",
+    "description": "動画の A 点と B 点の間をくり返す（語学向き）",
+    "encoded": true
+  },
+  {
+    "file": "alt-check.bookmarklet.js",
+    "name": "代替テキストの点検",
+    "category": "ページ点検",
+    "description": "alt のない画像に赤枠を付ける",
+    "encoded": true
   },
   {
     "file": "aquarium.bookmarklet.js",
@@ -20,23 +34,51 @@
     "encoded": true
   },
   {
+    "file": "auto-scroll.bookmarklet.js",
+    "name": "自動スクロール",
+    "category": "読みやすく",
+    "description": "手を使わずに少しずつ下へ送る。速さを変えられる",
+    "encoded": true
+  },
+  {
+    "file": "bionic.bookmarklet.js",
+    "name": "拾い読み補助",
+    "category": "読みやすく",
+    "description": "語の頭を太くして目で追いやすくする（英文向き）",
+    "encoded": true
+  },
+  {
     "file": "blackout.bookmarklet.js",
     "name": "墨塗り",
-    "category": "画面・操作",
+    "category": "画面の片付け",
     "description": "クリックした部分や選択した文字を黒く塗る（Z で戻す、Esc で終了。見た目だけの加工）",
+    "encoded": true
+  },
+  {
+    "file": "bonfire.bookmarklet.js",
+    "name": "焚き火",
+    "category": "息抜き",
+    "description": "画面の下で火がゆらめく",
     "encoded": true
   },
   {
     "file": "boss.bookmarklet.js",
     "name": "上司が来た",
-    "category": "あそび",
+    "category": "演出",
     "description": "画面が一瞬で表計算らしい画面になり、動画や音も止まる（Esc で戻る）",
+    "encoded": true
+  },
+  {
+    "file": "box-outline.bookmarklet.js",
+    "name": "枠線を見る",
+    "category": "ページ点検",
+    "description": "すべての要素に枠を付けて、配置の崩れを探す",
     "encoded": true
   },
   {
     "file": "breakout.bookmarklet.js",
     "name": "ブロック崩し",
-    "category": "あそび",
+    "category": "ゲーム",
     "description": "今の画面の文章や画像がブロックになる（クリックで発射、Esc で終了して元に戻る）",
     "encoded": true
   },
@@ -55,45 +97,87 @@
     "encoded": true
   },
   {
+    "file": "calculator.bookmarklet.js",
+    "name": "電卓",
+    "category": "数字と時間",
+    "description": "式をそのまま打って計算（1,200*1.1 など）",
+    "encoded": true
+  },
+  {
     "file": "cat-food.bookmarklet.js",
     "name": "エサと毛糸玉",
-    "category": "あそび",
+    "category": "ネコ",
     "description": "好きな場所にエサや毛糸玉を置くと、猫が食べに来たり転がして遊んだりする（Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "cat-peek.bookmarklet.js",
+    "name": "覗き猫",
+    "category": "ネコ",
+    "description": "ときどき画面の端から猫が覗く",
+    "encoded": true
+  },
+  {
+    "file": "cat-sleep.bookmarklet.js",
+    "name": "寝ている猫",
+    "category": "ネコ",
+    "description": "右下で猫が丸まって寝る。つつくと起きる",
     "encoded": true
   },
   {
     "file": "cat-toy.bookmarklet.js",
     "name": "猫じゃらし",
-    "category": "あそび",
+    "category": "ネコ",
     "description": "マウスの先のおもちゃを猫が追って飛びつく（もう一度押すか Esc で終了）",
     "encoded": true
   },
   {
     "file": "cat-walk.bookmarklet.js",
     "name": "猫の散歩",
-    "category": "あそび",
+    "category": "ネコ",
     "description": "猫がページの下端を散歩する。ときどき座る・毛づくろい・昼寝。つつくと鳴く（もう一度押すか Esc で帰る）",
     "encoded": true
   },
   {
     "file": "cat.bookmarklet.js",
     "name": "猫が来る",
-    "category": "あそび",
+    "category": "ネコ",
     "description": "猫が画面を歩き回り、ときどき文章の上で寝る。つつくと逃げる（もう一度押すと帰る）",
+    "encoded": true
+  },
+  {
+    "file": "clean-url.bookmarklet.js",
+    "name": "追跡なしURL",
+    "category": "コピー",
+    "description": "utm_ などの追跡用の文字を外した URL をコピー",
     "encoded": true
   },
   {
     "file": "clock-out.bookmarklet.js",
     "name": "退勤カウントダウン",
-    "category": "仕事",
+    "category": "数字と時間",
     "description": "定時までの残り時間を隅に出す（もう一度押すと消える）",
+    "encoded": true
+  },
+  {
+    "file": "color-picker.bookmarklet.js",
+    "name": "色を拾う",
+    "category": "ページ点検",
+    "description": "画面の好きな場所の色コードをコピー",
     "encoded": true
   },
   {
     "file": "commute-read.bookmarklet.js",
     "name": "通勤で言うと",
-    "category": "読む",
+    "category": "あとで読む",
     "description": "記事の長さを「どの駅まで読めるか」に直す（500字/分。所要時間は固定の目安）",
+    "encoded": true
+  },
+  {
+    "file": "confetti.bookmarklet.js",
+    "name": "紙吹雪",
+    "category": "演出",
+    "description": "紙吹雪を降らせてお祝いする",
     "encoded": true
   },
   {
@@ -104,31 +188,87 @@
     "encoded": true
   },
   {
+    "file": "copy-markdown.bookmarklet.js",
+    "name": "選択をMarkdownで",
+    "category": "コピー",
+    "description": "選んだ範囲を見出し・箇条書き・リンクを残してコピー",
+    "encoded": true
+  },
+  {
     "file": "copy-quote.bookmarklet.js",
     "name": "引用コピー",
-    "category": "コピー・送る",
+    "category": "コピー",
     "description": "選択文に出典（タイトル・URL・閲覧日）を付けてコピー",
+    "encoded": true
+  },
+  {
+    "file": "copy-table.bookmarklet.js",
+    "name": "表をコピー",
+    "category": "コピー",
+    "description": "表をクリックすると、表計算に貼れる形でコピー",
     "encoded": true
   },
   {
     "file": "count-chars.bookmarklet.js",
     "name": "文字数と読む時間",
-    "category": "読む",
+    "category": "読み解く",
     "description": "選択範囲（なければ本文）の文字数と、読む時間の目安を表示",
     "encoded": true
   },
   {
     "file": "countdown.bookmarklet.js",
     "name": "年越しカウントダウン",
-    "category": "あそび",
+    "category": "演出",
     "description": "新年まであと何秒かを表示し、0 になると花火が上がる（クリックでも打ち上がる。Esc で閉じる）",
+    "encoded": true
+  },
+  {
+    "file": "dark-mode.bookmarklet.js",
+    "name": "画面を暗くする",
+    "category": "読みやすく",
+    "description": "色を反転して暗い画面にする。もう一度押すと戻る",
     "encoded": true
   },
   {
     "file": "date-calc.bookmarklet.js",
     "name": "日付計算",
-    "category": "仕事",
+    "category": "数字と時間",
     "description": "選んだ日付まであと何日（営業日で何日）か、「30日後」がいつかを出す",
+    "encoded": true
+  },
+  {
+    "file": "date-list.bookmarklet.js",
+    "name": "日付の抜き出し",
+    "category": "読み解く",
+    "description": "本文の日付がある文を一覧にする",
+    "encoded": true
+  },
+  {
+    "file": "device-share.bookmarklet.js",
+    "name": "端末の共有",
+    "category": "送る",
+    "description": "OS の共有画面を出す（使えなければコピー）",
+    "encoded": true
+  },
+  {
+    "file": "dice.bookmarklet.js",
+    "name": "サイコロ",
+    "category": "演出",
+    "description": "サイコロやコインを振る",
+    "encoded": true
+  },
+  {
+    "file": "dictionary.bookmarklet.js",
+    "name": "辞書で引く",
+    "category": "調べる",
+    "description": "選んだ語を Weblio 辞書で引く",
+    "encoded": true
+  },
+  {
+    "file": "edit-page.bookmarklet.js",
+    "name": "ページを下書き化",
+    "category": "画面の片付け",
+    "description": "ページの文字をその場で書き換えられる（自分の画面だけ）",
     "encoded": true
   },
   {
@@ -141,15 +281,64 @@
   {
     "file": "field-count.bookmarklet.js",
     "name": "入力欄の文字数",
-    "category": "仕事",
+    "category": "文章の仕事",
     "description": "書いている欄の文字数を隅に出し続ける（もう一度押すと終了）",
+    "encoded": true
+  },
+  {
+    "file": "find-cancel.bookmarklet.js",
+    "name": "解約ページ探し",
+    "category": "セキュリティ",
+    "description": "解約・退会・配信停止のリンクや文を探す",
     "encoded": true
   },
   {
     "file": "find-odd.bookmarklet.js",
     "name": "文字探し",
-    "category": "息抜き",
+    "category": "ゲーム",
     "description": "ページの中の1字が似た別の字にすり替わる。見つけてクリック（Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "fireflies.bookmarklet.js",
+    "name": "蛍",
+    "category": "息抜き",
+    "description": "暗くした画面に蛍が飛ぶ",
+    "encoded": true
+  },
+  {
+    "file": "focus-mode.bookmarklet.js",
+    "name": "本文だけ照らす",
+    "category": "画面の片付け",
+    "description": "本文以外を薄くする。もう一度押すと戻る",
+    "encoded": true
+  },
+  {
+    "file": "font-info.bookmarklet.js",
+    "name": "文字の書体を調べる",
+    "category": "ページ点検",
+    "description": "マウスを乗せた文字の書体・大きさ・色を出す",
+    "encoded": true
+  },
+  {
+    "file": "form-check.bookmarklet.js",
+    "name": "フォームの送り先",
+    "category": "セキュリティ",
+    "description": "入力欄の送り先と、隠し項目を一覧にする（値は読まない）",
+    "encoded": true
+  },
+  {
+    "file": "gallery.bookmarklet.js",
+    "name": "画像だけ見る",
+    "category": "画像・動画",
+    "description": "ページの画像を大きく並べる",
+    "encoded": true
+  },
+  {
+    "file": "gravity.bookmarklet.js",
+    "name": "重力落下",
+    "category": "演出",
+    "description": "ページの部品が下に落ちる。もう一度押すと戻る",
     "encoded": true
   },
   {
@@ -160,17 +349,52 @@
     "encoded": true
   },
   {
+    "file": "hide-images.bookmarklet.js",
+    "name": "画像を隠す",
+    "category": "画面の片付け",
+    "description": "画像と動画を見えなくする。もう一度押すと戻る",
+    "encoded": true
+  },
+  {
+    "file": "high-low.bookmarklet.js",
+    "name": "ハイ＆ロー",
+    "category": "ゲーム",
+    "description": "次のカードが大きいか小さいかを当てる",
+    "encoded": true
+  },
+  {
     "file": "highlight-words.bookmarklet.js",
     "name": "ページ内マーカー",
-    "category": "読む",
+    "category": "読み解く",
     "description": "空白で区切った複数の語を色分けして強調し、件数を表示（もう一度押すと解除）",
+    "encoded": true
+  },
+  {
+    "file": "image-urls.bookmarklet.js",
+    "name": "画像URL一覧",
+    "category": "コピー",
+    "description": "大きめの画像の URL を並べてコピー",
     "encoded": true
   },
   {
     "file": "kakizome.bookmarklet.js",
     "name": "書き初め",
-    "category": "あそび",
+    "category": "演出",
     "description": "画面が半紙になり、マウスや指で筆書きできる。画像で保存もできる（Esc で閉じる）",
+    "encoded": true
+  },
+  {
+    "file": "line-share.bookmarklet.js",
+    "name": "LINEで送る",
+    "category": "送る",
+    "description": "このページを LINE の共有画面に渡す（送信は自分で押す）",
+    "encoded": true
+  },
+  {
+    "file": "line-tools.bookmarklet.js",
+    "name": "行の整理",
+    "category": "文章の仕事",
+    "description": "貼った行の重複削除・並べ替え・番号付け・空行削除",
     "encoded": true
   },
   {
@@ -181,16 +405,65 @@
     "encoded": true
   },
   {
+    "file": "link-list.bookmarklet.js",
+    "name": "リンク一覧",
+    "category": "コピー",
+    "description": "ページ内のリンクを一覧にしてコピー（語で絞れる）",
+    "encoded": true
+  },
+  {
+    "file": "mail-check.bookmarklet.js",
+    "name": "メール文チェック",
+    "category": "文章の仕事",
+    "description": "選んだ文や入力欄の、二重敬語・添付忘れ・長すぎる文を指摘",
+    "encoded": true
+  },
+  {
+    "file": "mail-page.bookmarklet.js",
+    "name": "メールで送る",
+    "category": "送る",
+    "description": "タイトル・URL・選択文を入れた新規メールを開く",
+    "encoded": true
+  },
+  {
+    "file": "md-link.bookmarklet.js",
+    "name": "Markdownリンク",
+    "category": "コピー",
+    "description": "[タイトル](URL) の形でコピー",
+    "encoded": true
+  },
+  {
+    "file": "measure.bookmarklet.js",
+    "name": "画面の定規",
+    "category": "ページ点検",
+    "description": "ドラッグした範囲の幅と高さ（px）を測る",
+    "encoded": true
+  },
+  {
+    "file": "meeting-cost.bookmarklet.js",
+    "name": "会議の値段",
+    "category": "数字と時間",
+    "description": "人数と時給から、会議にかかった金額を数え上げる",
+    "encoded": true
+  },
+  {
+    "file": "memory-game.bookmarklet.js",
+    "name": "神経衰弱",
+    "category": "ゲーム",
+    "description": "絵合わせ8組",
+    "encoded": true
+  },
+  {
     "file": "minutes.bookmarklet.js",
     "name": "議事録ひな形",
-    "category": "仕事",
+    "category": "文章の仕事",
     "description": "日付とページ名が入った議事録の枠をコピー",
     "encoded": true
   },
   {
     "file": "mole.bookmarklet.js",
     "name": "モグラたたき",
-    "category": "息抜き",
+    "category": "ゲーム",
     "description": "ページのあちこちから出るモグラを30秒間たたく（Esc で終了）",
     "encoded": true
   },
@@ -202,10 +475,38 @@
     "encoded": true
   },
   {
+    "file": "narrow-page.bookmarklet.js",
+    "name": "幅をしぼる",
+    "category": "読みやすく",
+    "description": "横に長いページを中央の読みやすい幅にする",
+    "encoded": true
+  },
+  {
+    "file": "news-search.bookmarklet.js",
+    "name": "関連ニュース",
+    "category": "調べる",
+    "description": "選んだ語（なければタイトル）で Google ニュースを検索",
+    "encoded": true
+  },
+  {
+    "file": "number-facts.bookmarklet.js",
+    "name": "数字のある文",
+    "category": "読み解く",
+    "description": "金額・割合・件数などを含む文だけを抜き出す",
+    "encoded": true
+  },
+  {
     "file": "number-quiz.bookmarklet.js",
     "name": "数字当てクイズ",
-    "category": "読む",
+    "category": "読み解く",
     "description": "本文の数字を伏せる。予想してからクリックで開く（もう一度押すか Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "omikuji.bookmarklet.js",
+    "name": "おみくじ",
+    "category": "演出",
+    "description": "今日の運勢を引く（同じ日は同じ結果）",
     "encoded": true
   },
   {
@@ -216,16 +517,30 @@
     "encoded": true
   },
   {
+    "file": "outline.bookmarklet.js",
+    "name": "見出し目次",
+    "category": "読み解く",
+    "description": "見出しから目次を作り、クリックで移動",
+    "encoded": true
+  },
+  {
     "file": "page-diff.bookmarklet.js",
     "name": "前回との違い",
-    "category": "読む",
+    "category": "あとで読む",
     "description": "前に押したときから増えた・書き変わった部分に色を付ける（初回は記録だけ）",
+    "encoded": true
+  },
+  {
+    "file": "page-info.bookmarklet.js",
+    "name": "ページの素性",
+    "category": "ページ点検",
+    "description": "タイトル・説明・共有用画像・更新日・画面幅などを一覧に",
     "encoded": true
   },
   {
     "file": "page-qr.bookmarklet.js",
     "name": "ページのQRコード",
-    "category": "コピー・送る",
+    "category": "送る",
     "description": "今の URL（選択文があれば選択文）の QR を画面に表示。外部には送らない",
     "encoded": true
   },
@@ -237,17 +552,59 @@
     "encoded": true
   },
   {
+    "file": "paw-trail.bookmarklet.js",
+    "name": "肉球の足あと",
+    "category": "ネコ",
+    "description": "マウスの通った跡に肉球が残る",
+    "encoded": true
+  },
+  {
+    "file": "peek-guard.bookmarklet.js",
+    "name": "のぞき見防止",
+    "category": "セキュリティ",
+    "description": "マウスの周りだけ見えるようにして、ほかをぼかす",
+    "encoded": true
+  },
+  {
+    "file": "percent.bookmarklet.js",
+    "name": "割合と消費税",
+    "category": "数字と時間",
+    "description": "税込・税抜・何％引き・増減率を一度に出す",
+    "encoded": true
+  },
+  {
     "file": "phrases.bookmarklet.js",
     "name": "定型文",
-    "category": "仕事",
+    "category": "文章の仕事",
     "description": "よく使う文を選んで、入力中の欄に入れる（欄がなければコピー）",
     "encoded": true
   },
   {
     "file": "pip.bookmarklet.js",
     "name": "小窓再生（PiP）",
-    "category": "画面・操作",
+    "category": "画像・動画",
     "description": "ページ内で一番大きい動画を小窓に出す（もう一度押すと戻す）",
+    "encoded": true
+  },
+  {
+    "file": "pomodoro.bookmarklet.js",
+    "name": "25分タイマー",
+    "category": "数字と時間",
+    "description": "25分集中＋5分休憩をくり返す。残り時間はタブ名にも出る",
+    "encoded": true
+  },
+  {
+    "file": "progress-bar.bookmarklet.js",
+    "name": "読了バー",
+    "category": "あとで読む",
+    "description": "上端に読んだ割合と残り時間を出す",
+    "encoded": true
+  },
+  {
+    "file": "puzzle15.bookmarklet.js",
+    "name": "15パズル",
+    "category": "ゲーム",
+    "description": "数字をずらして順番にそろえる",
     "encoded": true
   },
   {
@@ -258,44 +615,86 @@
     "encoded": true
   },
   {
+    "file": "rain.bookmarklet.js",
+    "name": "ガラスの雨",
+    "category": "息抜き",
+    "description": "画面に雨が降る。雨音も出せる",
+    "encoded": true
+  },
+  {
+    "file": "reaction.bookmarklet.js",
+    "name": "反射神経テスト",
+    "category": "ゲーム",
+    "description": "緑になったら押す。5回の平均",
+    "encoded": true
+  },
+  {
     "file": "read-later.bookmarklet.js",
     "name": "未来の自分へ",
-    "category": "仕事",
+    "category": "あとで読む",
     "description": "何日後かに読み直す予定を、ページの URL 入りで Google カレンダーに作る（保存は自分で押す）",
     "encoded": true
   },
   {
     "file": "readable.bookmarklet.js",
     "name": "読みやすくする",
-    "category": "読む",
+    "category": "読みやすく",
     "description": "本文の文字を大きく、行間と幅を整える（もう一度押すと戻る）",
+    "encoded": true
+  },
+  {
+    "file": "reading-ruler.bookmarklet.js",
+    "name": "読書定規",
+    "category": "読みやすく",
+    "description": "マウスの行だけ明るくして、ほかを薄暗くする",
     "encoded": true
   },
   {
     "file": "red-sheet.bookmarklet.js",
     "name": "赤シート",
-    "category": "読む",
+    "category": "読み解く",
     "description": "選んだ語をすべて隠して、クリックで答え合わせ（語を選んで押すと追加。選ばずに押すと終了）",
     "encoded": true
   },
   {
     "file": "remove-overlays.bookmarklet.js",
     "name": "じゃま者消し",
-    "category": "画面・操作",
+    "category": "画面の片付け",
     "description": "追従ヘッダーや全面バナーをクリックで消す（Z で戻す、Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "reply-draft.bookmarklet.js",
+    "name": "返事の型",
+    "category": "文章の仕事",
+    "description": "お礼・日程・お断りなどの返信の型をコピー",
+    "encoded": true
+  },
+  {
+    "file": "roulette.bookmarklet.js",
+    "name": "ルーレット",
+    "category": "演出",
+    "description": "候補を並べて1つに決める（昼ごはん・順番決め）",
     "encoded": true
   },
   {
     "file": "rpg.bookmarklet.js",
     "name": "RPG会話",
-    "category": "あそび",
+    "category": "ゲーム",
     "description": "本文がゲームの会話ウィンドウに1文ずつ出る（クリックで次へ、Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "sakura.bookmarklet.js",
+    "name": "桜吹雪",
+    "category": "演出",
+    "description": "花びらが舞う",
     "encoded": true
   },
   {
     "file": "secret-doc.bookmarklet.js",
     "name": "黒塗り公文書",
-    "category": "あそび",
+    "category": "演出",
     "description": "文章をランダムに墨塗りして「部分開示」の判子を押す（もう一度押すと戻る）",
     "encoded": true
   },
@@ -316,36 +715,106 @@
   {
     "file": "shiori.bookmarklet.js",
     "name": "しおり",
-    "category": "読む",
+    "category": "あとで読む",
     "description": "読んだ位置を覚える。同じページでもう一度押すとそこへ戻る",
+    "encoded": true
+  },
+  {
+    "file": "show-password.bookmarklet.js",
+    "name": "パスワードを表示",
+    "category": "セキュリティ",
+    "description": "入力中のパスワード欄を一時的に見えるようにする（周りの目に注意）",
+    "encoded": true
+  },
+  {
+    "file": "site-search.bookmarklet.js",
+    "name": "このサイト内を検索",
+    "category": "調べる",
+    "description": "今のサイトに絞って Google で検索",
+    "encoded": true
+  },
+  {
+    "file": "snake.bookmarklet.js",
+    "name": "スネーク",
+    "category": "ゲーム",
+    "description": "矢印キーで蛇を動かしてエサを食べる",
+    "encoded": true
+  },
+  {
+    "file": "snow.bookmarklet.js",
+    "name": "雪",
+    "category": "演出",
+    "description": "雪が降って下に積もる",
     "encoded": true
   },
   {
     "file": "speak.bookmarklet.js",
     "name": "読み上げ",
-    "category": "読む",
+    "category": "読みやすく",
     "description": "選択した文章か本文を声で読む。速さを変えられる（もう一度押すと停止）",
     "encoded": true
   },
   {
     "file": "sticky.bookmarklet.js",
     "name": "付箋",
-    "category": "画面・操作",
+    "category": "画面の片付け",
     "description": "ページに付箋メモを貼る。同じページで押すとまた出る（もう一度押すと隠す）",
+    "encoded": true
+  },
+  {
+    "file": "stop-media.bookmarklet.js",
+    "name": "音を全部止める",
+    "category": "画像・動画",
+    "description": "ページ内の動画と音声をまとめて停止",
+    "encoded": true
+  },
+  {
+    "file": "stopwatch.bookmarklet.js",
+    "name": "ストップウォッチ",
+    "category": "数字と時間",
+    "description": "計測とラップ。結果をコピーできる",
+    "encoded": true
+  },
+  {
+    "file": "storage-view.bookmarklet.js",
+    "name": "保存データの中身",
+    "category": "セキュリティ",
+    "description": "このサイトがブラウザに残している項目名と大きさを見る",
+    "encoded": true
+  },
+  {
+    "file": "stretch.bookmarklet.js",
+    "name": "肩こりストレッチ",
+    "category": "息抜き",
+    "description": "首と肩の体操を約1分で案内する",
     "encoded": true
   },
   {
     "file": "sum-numbers.bookmarklet.js",
     "name": "数字の合計",
-    "category": "仕事",
+    "category": "数字と時間",
     "description": "選んだ範囲の数字を拾って、合計・平均・件数を出す（クリックでコピー）",
     "encoded": true
   },
   {
     "file": "table-sort.bookmarklet.js",
     "name": "表の並べ替え",
-    "category": "仕事",
+    "category": "数字と時間",
     "description": "表の見出しをクリックすると並べ替える（もう一度押すか Esc で元の順に戻る）",
+    "encoded": true
+  },
+  {
+    "file": "text-diff.bookmarklet.js",
+    "name": "2つの文を比べる",
+    "category": "文章の仕事",
+    "description": "2つの文章の違う行を色で出す",
+    "encoded": true
+  },
+  {
+    "file": "text-size.bookmarklet.js",
+    "name": "文字の大きさ",
+    "category": "読みやすく",
+    "description": "＋／−で文字だけ大きく・小さくする",
     "encoded": true
   },
   {
@@ -358,8 +827,15 @@
   {
     "file": "tidy-text.bookmarklet.js",
     "name": "表記そろえ",
-    "category": "仕事",
+    "category": "文章の仕事",
     "description": "選んだ文章の全角英数字・半角カナ・余分な空白を直してコピー",
+    "encoded": true
+  },
+  {
+    "file": "title-url.bookmarklet.js",
+    "name": "タイトルとURL",
+    "category": "コピー",
+    "description": "2行の「タイトル／URL」でコピー",
     "encoded": true
   },
   {
@@ -370,17 +846,101 @@
     "encoded": true
   },
   {
+    "file": "translate.bookmarklet.js",
+    "name": "翻訳する",
+    "category": "調べる",
+    "description": "選択文（なければページ）を Google 翻訳で日本語に（内容や URL が先方に送られる）",
+    "encoded": true
+  },
+  {
     "file": "typing.bookmarklet.js",
     "name": "タイピング練習",
-    "category": "あそび",
+    "category": "ゲーム",
     "description": "今のページの文章がお題。最大5問を打ち終えるまでの速さを測る（Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "unlock-copy.bookmarklet.js",
+    "name": "コピー禁止を解除",
+    "category": "画面の片付け",
+    "description": "選択・コピー・右クリックを使えるようにする",
+    "encoded": true
+  },
+  {
+    "file": "unstick.bookmarklet.js",
+    "name": "追従を止める",
+    "category": "画面の片付け",
+    "description": "画面に貼り付くヘッダーや広告を、スクロールで流れるようにする",
+    "encoded": true
+  },
+  {
+    "file": "upside-down.bookmarklet.js",
+    "name": "逆さま",
+    "category": "演出",
+    "description": "ページがくるっと回る。もう一度押すと戻る",
     "encoded": true
   },
   {
     "file": "vacuum.bookmarklet.js",
     "name": "大掃除",
-    "category": "あそび",
+    "category": "演出",
     "description": "掃除機がマウスを追って文字や画像を吸い込む（Esc で終了して元に戻る）",
+    "encoded": true
+  },
+  {
+    "file": "video-shot.bookmarklet.js",
+    "name": "動画の一コマ保存",
+    "category": "画像・動画",
+    "description": "今の場面を画像で保存（保護された動画は不可）",
+    "encoded": true
+  },
+  {
+    "file": "video-speed.bookmarklet.js",
+    "name": "動画の速度",
+    "category": "画像・動画",
+    "description": "0.5〜3倍速と10秒送り",
+    "encoded": true
+  },
+  {
+    "file": "warikan.bookmarklet.js",
+    "name": "割り勘",
+    "category": "数字と時間",
+    "description": "金額と人数から1人分を計算（百円単位の切り上げも）",
+    "encoded": true
+  },
+  {
+    "file": "warm-screen.bookmarklet.js",
+    "name": "夜の色",
+    "category": "読みやすく",
+    "description": "画面に暖色をかけて、まぶしさを抑える。強さを選べる",
+    "encoded": true
+  },
+  {
+    "file": "wayback.bookmarklet.js",
+    "name": "過去の版を見る",
+    "category": "調べる",
+    "description": "Internet Archive でこのページの過去を開く（URL が先方に送られる）",
+    "encoded": true
+  },
+  {
+    "file": "word-freq.bookmarklet.js",
+    "name": "よく出る言葉",
+    "category": "読み解く",
+    "description": "本文に多いカタカナ語・漢字語・英単語を数える",
+    "encoded": true
+  },
+  {
+    "file": "world-clock.bookmarklet.js",
+    "name": "世界の時刻",
+    "category": "数字と時間",
+    "description": "主な都市の今の時刻を並べる",
+    "encoded": true
+  },
+  {
+    "file": "x-post.bookmarklet.js",
+    "name": "Xに投稿",
+    "category": "送る",
+    "description": "X の投稿欄に選択文（なければタイトル）と URL を入れる（投稿は自分で押す）",
     "encoded": true
   }
 ]

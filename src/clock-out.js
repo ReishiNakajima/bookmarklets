@@ -1,5 +1,5 @@
 // @name 退勤カウントダウン
-// @category 仕事
+// @category 数字と時間
 // @desc 定時までの残り時間を隅に出す（もう一度押すと消える）
 if (window.__bm_clockout) {
   window.__bm_clockout();

@@ -1,5 +1,5 @@
 // @name 定型文
-// @category 仕事
+// @category 文章の仕事
 // @desc よく使う文を選んで、入力中の欄に入れる（欄がなければコピー）
 // よく使う文はここを書き換えて node build.mjs。{今日} は日付に置き換わる
 const PHRASES = [

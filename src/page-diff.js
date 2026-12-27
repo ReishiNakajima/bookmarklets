@@ -1,5 +1,5 @@
 // @name 前回との違い
-// @category 読む
+// @category あとで読む
 // @desc 前に押したときから増えた・書き変わった部分に色を付ける（初回は記録だけ）
 if (window.__bmDiffStop) {
   window.__bmDiffStop();

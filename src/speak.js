@@ -1,5 +1,5 @@
 // @name 読み上げ
-// @category 読む
+// @category 読みやすく
 // @desc 選択した文章か本文を声で読む。速さを変えられる（もう一度押すと停止）
 if (window.__bmSpeakStop) {
   window.__bmSpeakStop();
