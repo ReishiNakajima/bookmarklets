@@ -15,6 +15,7 @@
   button { font: inherit; padding: .35rem .9rem; border-radius: 6px; cursor: pointer; }
   p { margin: .5rem 0 0; }
   .sub { font-size: .875rem; opacity: .75; }
+  .star { margin-left: auto; border: 0; background: transparent; font-size: 1.4rem; line-height: 1; color: #e3a008; }
   nav { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid #8886; }
   nav button { border: 1px solid #8886; border-bottom: 0; border-radius: 8px 8px 0 0; background: transparent; }
   nav button[aria-selected=true] { background: #1a66d6; border-color: #1a66d6; color: #fff; }
@@ -58,7 +59,9 @@ async function item({ file, name, description, encoded }) {
       setTimeout(() => { button.textContent = 'コピー'; }, 1500);
     };
     const row = el('div', { className: 'row' });
-    row.append(link, button);
+    const star = el('button', { type: 'button', className: 'star' });
+    star.dataset.file = file;
+    row.append(link, button, star);
     li.append(row, el('p', { textContent: description }));
   } catch (e) {
     li.textContent = `${name} を読み込めませんでした（${e.message}）`;
@@ -66,32 +69,71 @@ async function item({ file, name, description, encoded }) {
   return li;
 }
 
+// お気に入りは、このブラウザの localStorage にファイル名で覚える
+const FAV = 'bm-favorites';
+const loadFavorites = () => {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(FAV)) || []);
+  } catch {
+    return new Set();
+  }
+};
+
 (async () => {
   try {
     const entries = await (await get('list.json')).json();
     const items = await Promise.all(entries.map(item));
-    // 分類ごとのタブ。並びは list.json に出てくる分類を build.mjs の順で並べたもの
+    const favorites = loadFavorites();
+    // 分類ごとのタブ。並びは build.mjs の CATEGORIES と同じ順
     const categories = [...new Set(entries.map(e => e.category || 'その他'))];
     const order = ['コピー・送る', '読む', '調べる', '画面・操作', '仕事', '息抜き', 'あそび', '私用'];
     categories.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
-    const tabs = categories.map(c => {
-      const count = entries.filter(e => (e.category || 'その他') === c).length;
-      const tab = el('button', { type: 'button', textContent: `${c}（${count}）` });
+    const names = ['★ お気に入り', ...categories];
+    const inTab = (e, n) => n === 0 ? favorites.has(e.file) : (e.category || 'その他') === names[n];
+    const tabs = names.map(() => {
+      const tab = el('button', { type: 'button' });
       tab.setAttribute('role', 'tab');
       return tab;
     });
-    const select = n => {
-      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === n));
-      list.replaceChildren(...items.filter((_, i) => (entries[i].category || 'その他') === categories[n]));
+    let current = 0;
+    const draw = () => {
+      tabs.forEach((t, n) => {
+        t.textContent = `${names[n]}（${entries.filter(e => inTab(e, n)).length}）`;
+        t.setAttribute('aria-selected', n === current);
+      });
+      for (const li of items) {
+        const star = li.querySelector('.star');
+        if (!star) continue;
+        const on = favorites.has(star.dataset.file);
+        star.textContent = on ? '★' : '☆';
+        star.title = on ? 'お気に入りから外す' : 'お気に入りに入れる';
+        star.setAttribute('aria-pressed', on);
+      }
+      const shown = items.filter((_, i) => inTab(entries[i], current));
+      list.replaceChildren(...shown.length ? shown : [el('li', { textContent: '各タブの ☆ を押すと、ここに集まります。' })]);
     };
-    // 再読み込みしても同じタブになるように、番号を URL の # に残す
-    tabs.forEach((t, i) => t.addEventListener('click', () => {
-      history.replaceState(null, '', `#${i}`);
-      select(i);
+    list.addEventListener('click', ev => {
+      const star = ev.target.closest('.star');
+      if (!star) return;
+      const file = star.dataset.file;
+      if (!favorites.delete(file)) favorites.add(file);
+      try {
+        localStorage.setItem(FAV, JSON.stringify([...favorites]));
+      } catch {}
+      draw();
+    });
+    // 再読み込みしても同じタブになるように、分類名を URL の # に残す
+    const select = n => {
+      current = n;
+      draw();
+    };
+    tabs.forEach((t, n) => t.addEventListener('click', () => {
+      history.replaceState(null, '', `#${encodeURIComponent(names[n])}`);
+      select(n);
     }));
     document.getElementById('tabs').replaceChildren(...tabs);
-    const n = Number(location.hash.slice(1));
-    select(categories[n] ? n : 0);
+    const hash = names.indexOf(decodeURIComponent(location.hash.slice(1)));
+    select(hash >= 0 ? hash : favorites.size ? 0 : 1);
   } catch (e) {
     list.replaceChildren(el('li', { textContent: `一覧を読み込めませんでした（${e.message}）` }));
   }

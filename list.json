@@ -6,6 +6,13 @@
     "description": "表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピー（貼り付け先が対応していればリンク、無理なら HTML ソース）"
   },
   {
+    "file": "aquarium.bookmarklet.js",
+    "name": "水槽",
+    "category": "息抜き",
+    "description": "画面の下が水槽になり、魚が泳ぐ。水の中をクリックするとエサが落ちる（もう一度押すか Esc で終了）",
+    "encoded": true
+  },
+  {
     "file": "auto-redact.bookmarklet.js",
     "name": "スクショ前の自動墨塗り",
     "category": "画面・操作",
@@ -48,6 +55,20 @@
     "encoded": true
   },
   {
+    "file": "cat-food.bookmarklet.js",
+    "name": "エサと毛糸玉",
+    "category": "あそび",
+    "description": "好きな場所にエサや毛糸玉を置くと、猫が食べに来たり転がして遊んだりする（Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "cat-toy.bookmarklet.js",
+    "name": "猫じゃらし",
+    "category": "あそび",
+    "description": "マウスの先のおもちゃを猫が追って飛びつく（もう一度押すか Esc で終了）",
+    "encoded": true
+  },
+  {
     "file": "cat-walk.bookmarklet.js",
     "name": "猫の散歩",
     "category": "あそび",
@@ -59,6 +80,13 @@
     "name": "猫が来る",
     "category": "あそび",
     "description": "猫が画面を歩き回り、ときどき文章の上で寝る。つつくと逃げる（もう一度押すと帰る）",
+    "encoded": true
+  },
+  {
+    "file": "clock-out.bookmarklet.js",
+    "name": "退勤カウントダウン",
+    "category": "仕事",
+    "description": "定時までの残り時間を隅に出す（もう一度押すと消える）",
     "encoded": true
   },
   {
@@ -262,6 +290,13 @@
     "name": "数字の合計",
     "category": "仕事",
     "description": "選んだ範囲の数字を拾って、合計・平均・件数を出す（クリックでコピー）",
+    "encoded": true
+  },
+  {
+    "file": "table-sort.bookmarklet.js",
+    "name": "表の並べ替え",
+    "category": "仕事",
+    "description": "表の見出しをクリックすると並べ替える（もう一度押すか Esc で元の順に戻る）",
     "encoded": true
   },
   {
