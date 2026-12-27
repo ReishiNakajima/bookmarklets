@@ -131,3 +131,14 @@ function wrapText(pattern, inView) {
   };
   return { spans, unwrap };
 }
+// @fn mainNode
+// 本文らしい要素。article が1つならそれ、なければ main、なければ body
+function mainNode() {
+  const articles = document.querySelectorAll('article');
+  return articles.length === 1 ? articles[0] : document.querySelector('main') || document.body;
+}
+// @fn sentences
+// 文章を句点・改行で文に分ける
+function sentences(text) {
+  return (text.match(/[^。！？!?\n]+[。！？!?]*[」』）)]*/g) || []).map(s => s.trim()).filter(s => s.length > 1);
+}

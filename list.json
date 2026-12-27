@@ -41,6 +41,13 @@
     "encoded": true
   },
   {
+    "file": "kakizome.bookmarklet.js",
+    "name": "書き初め",
+    "category": "あそび",
+    "description": "画面が半紙になり、マウスや指で筆書きできる。画像で保存もできる（Esc で閉じる）",
+    "encoded": true
+  },
+  {
     "file": "multi-search.bookmarklet.js",
     "name": "まとめて検索",
     "category": "調べる",
@@ -52,6 +59,13 @@
     "name": "Googleマップで開く",
     "category": "調べる",
     "description": "選択した住所・店名を Google マップで検索（経路は地図側のボタンで調べる）",
+    "encoded": true
+  },
+  {
+    "file": "page-diff.bookmarklet.js",
+    "name": "前回との違い",
+    "category": "読む",
+    "description": "前に押したときから増えた・書き変わった部分に色を付ける（初回は記録だけ）",
     "encoded": true
   },
   {
@@ -90,6 +104,13 @@
     "encoded": true
   },
   {
+    "file": "rpg.bookmarklet.js",
+    "name": "RPG会話",
+    "category": "あそび",
+    "description": "本文がゲームの会話ウィンドウに1文ずつ出る（クリックで次へ、Esc で終了）",
+    "encoded": true
+  },
+  {
     "file": "secret-doc.bookmarklet.js",
     "name": "黒塗り公文書",
     "category": "あそび",
@@ -111,10 +132,31 @@
     "encoded": true
   },
   {
+    "file": "speak.bookmarklet.js",
+    "name": "読み上げ",
+    "category": "読む",
+    "description": "選択した文章か本文を声で読む。速さを変えられる（もう一度押すと停止）",
+    "encoded": true
+  },
+  {
+    "file": "sticky.bookmarklet.js",
+    "name": "付箋",
+    "category": "画面・操作",
+    "description": "ページに付箋メモを貼る。同じページで押すとまた出る（もう一度押すと隠す）",
+    "encoded": true
+  },
+  {
     "file": "to-calendar.bookmarklet.js",
     "name": "Googleカレンダーへ",
     "category": "調べる",
     "description": "選択文から日付と時刻を読み取って予定の作成画面を開く（保存は自分で押す）",
+    "encoded": true
+  },
+  {
+    "file": "typing.bookmarklet.js",
+    "name": "タイピング練習",
+    "category": "あそび",
+    "description": "今のページの文章がお題。最大5問を打ち終えるまでの速さを測る（Esc で終了）",
     "encoded": true
   },
   {
