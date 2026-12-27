@@ -6,6 +6,13 @@
     "description": "表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピー（貼り付け先が対応していればリンク、無理なら HTML ソース）"
   },
   {
+    "file": "auto-redact.bookmarklet.js",
+    "name": "スクショ前の自動墨塗り",
+    "category": "画面・操作",
+    "description": "メールアドレス・電話番号・郵便番号・カード番号らしい文字と、指定した語をまとめて黒くする",
+    "encoded": true
+  },
+  {
     "file": "blackout.bookmarklet.js",
     "name": "墨塗り",
     "category": "画面・操作",
@@ -13,10 +20,31 @@
     "encoded": true
   },
   {
+    "file": "boss.bookmarklet.js",
+    "name": "上司が来た",
+    "category": "あそび",
+    "description": "画面が一瞬で表計算らしい画面になり、動画や音も止まる（Esc で戻る）",
+    "encoded": true
+  },
+  {
     "file": "breakout.bookmarklet.js",
     "name": "ブロック崩し",
     "category": "あそび",
     "description": "今の画面の文章や画像がブロックになる（クリックで発射、Esc で終了して元に戻る）",
+    "encoded": true
+  },
+  {
+    "file": "cat.bookmarklet.js",
+    "name": "猫が来る",
+    "category": "あそび",
+    "description": "猫が画面を歩き回り、ときどき文章の上で寝る。つつくと逃げる（もう一度押すと帰る）",
+    "encoded": true
+  },
+  {
+    "file": "convert.bookmarklet.js",
+    "name": "単位換算",
+    "category": "調べる",
+    "description": "選んだ文字の和暦・西暦、面積、長さ、重さ、温度を換算する",
     "encoded": true
   },
   {
@@ -31,6 +59,13 @@
     "name": "文字数と読む時間",
     "category": "読む",
     "description": "選択範囲（なければ本文）の文字数と、読む時間の目安を表示",
+    "encoded": true
+  },
+  {
+    "file": "countdown.bookmarklet.js",
+    "name": "年越しカウントダウン",
+    "category": "あそび",
+    "description": "新年まであと何秒かを表示し、0 になると花火が上がる（クリックでも打ち上がる。Esc で閉じる）",
     "encoded": true
   },
   {
@@ -87,6 +122,13 @@
     "name": "小窓再生（PiP）",
     "category": "画面・操作",
     "description": "ページ内で一番大きい動画を小窓に出す（もう一度押すと戻す）",
+    "encoded": true
+  },
+  {
+    "file": "radio-add.bookmarklet.js",
+    "name": "聴取ログに追加",
+    "category": "私用",
+    "description": "表示中の番組ページの URL を聴取ログ（radio-mng）に追加する画面を開く",
     "encoded": true
   },
   {
