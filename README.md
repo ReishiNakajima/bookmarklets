@@ -2,22 +2,42 @@
 
 自分用のブックマークレット置き場。1ファイル = 1ブックマークレット。
 
-## 追加する
+## 登録のしかた
 
-**<https://reishinakajima.github.io/bookmarklets/>**
+[install.html](install.html) をブラウザで開き、ボタンをブックマークバーへドラッグする（バーは Ctrl+Shift+B で表示）。
 
-開いたページの青いボタンを、ブックマークバーへドラッグする。
-ドラッグできない環境では「コピー」を押し、ブックマークの URL 欄に貼る。
+手で登録する場合は、ブックマークを新規作成して、URL 欄に `.bookmarklet.js` の中身（`javascript:` で始まる1行）を丸ごと貼る。
 
 ## 収録
 
-| ファイル | 内容 |
-|---|---|
-| [copy-html-link.bookmarklet.js](copy-html-link.bookmarklet.js) | 表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピー（貼り付け先が対応していればリンク、無理なら HTML ソース）|
+| ファイル | 名前 | 内容 |
+|---|---|---|
+| [copy-html-link](copy-html-link.bookmarklet.js) | HTMLリンクをコピー | 表示中のページを「タイトル付き HTML リンク」としてコピー |
+| [send-to-memo](src/send-to-memo.js) | X風メモへ送る | 選択文・タイトル・URL を X風メモの入力欄に入れる（投稿は自分で押す。280 字に収まるように切る） |
+| [copy-quote](src/copy-quote.js) | 引用コピー | 選択文に出典（タイトル・URL・閲覧日）を付けてコピー |
+| [count-chars](src/count-chars.js) | 文字数と読む時間 | 選択範囲（なければ本文）の文字数と、500字/分で読む時間 |
+| [highlight-words](src/highlight-words.js) | ページ内マーカー | 空白区切りの複数の語を色分けして件数を表示。もう一度押すと解除 |
+| [remove-overlays](src/remove-overlays.js) | じゃま者消し | 追従ヘッダーや全面バナーをクリックで消す。スクロール禁止も解除。Z で戻す、Esc で終了 |
+| [pip](src/pip.js) | 小窓再生（PiP） | 一番大きい動画を小窓に出す。もう一度押すと戻す |
+| [open-map](src/open-map.js) | Googleマップで開く | 選択した住所・店名を検索 |
+| [to-calendar](src/to-calendar.js) | Googleカレンダーへ | 選択文の日付・時刻を読み取って予定の作成画面を開く（保存は自分で押す） |
+| [page-qr](src/page-qr.js) | ページのQRコード | URL（選択文があればその文）の QR を画面に表示。外部に送らない |
+| [password-gen](src/password-gen.js) | パスワード生成 | 8〜64字のパスワードを作り、コピーや新規登録欄への入力ができる。保存も送信もしない |
 
-## 増やす・直すとき
+パスワード生成は表示中のページの上で動くので、信用できないサイトでは使わない（ページ側のスクリプトに書き換えられる可能性がある）。
 
-- `<名前>.bookmarklet.js` を作り、`javascript:` で始まる 1 行だけを書く（改行すると動かない）。
-- `list.json` に `file`・`name`（ブックマーク名になる）・`description` を足し、上の表にも 1 行足す。
-- push すると、数分で追加用ページに反映される。
-- 登録済みのブックマークは自動では変わらないので、直したものは入れ直す。
+## 編集するとき
+
+1. `src/<名前>.js` を直す（新規は先頭に `// @name 表示名` と `// @desc 説明` を書く）
+2. `node build.mjs` で `.bookmarklet.js` と `install.html` を作り直す
+3. 登録済みのブックマークは自動では変わらないので、入れ直す
+
+`toast`（右下の通知）・`copy`・`overlay`・`el` は `src/_shared.js` にあり、呼んでいるソースにだけ差し込まれる。
+行頭の空白を削って変換するので、ソースに複数行の文字列は書かない。
+`copy-html-link.bookmarklet.js` だけは手書きで、直接編集する。
+
+## 動かない場所
+
+- Chrome の設定画面・新しいタブ・Chrome ウェブストア・PDF の表示中
+- サイトのセキュリティ設定（CSP）が厳しいページでは動かないことがある
+- 別サイトから埋め込まれた枠（iframe）の中の文字や動画には届かない
