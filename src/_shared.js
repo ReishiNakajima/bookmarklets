@@ -38,3 +38,55 @@ function el(tag, css, text) {
   if (text) e.textContent = text;
   return e;
 }
+// @fn picker
+// 要素をクリックで選ぶモード。apply(要素) は元に戻す関数を返す。同じものをもう一度押すと終了
+function picker(name, label, apply, undo) {
+  const running = window.__bmPick;
+  if (running) running.stop();
+  if (running && running.name === name) return;
+  const { host, root } = overlay();
+  const layer = el('div', 'position:fixed;inset:0;cursor:crosshair');
+  const box = el('div', 'position:fixed;display:none;border:2px solid #e53935;background:rgba(229,57,53,.2);pointer-events:none;box-sizing:border-box');
+  const bar = el('div', 'position:fixed;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;background:rgba(0,0,0,.85);color:#fff;padding:6px 12px;border-radius:6px;font:13px/1.6 sans-serif;pointer-events:none', label + ' ／ Z：戻す ／ Esc：終了');
+  root.append(layer, box, bar);
+  let target = null;
+  const show = (x, y) => {
+    target = document.elementsFromPoint(x, y).find(e => e !== host && e !== document.documentElement && e !== document.body) || null;
+    box.style.display = target ? 'block' : 'none';
+    if (!target) return;
+    const r = target.getBoundingClientRect();
+    box.style.left = r.left + 'px';
+    box.style.top = r.top + 'px';
+    box.style.width = r.width + 'px';
+    box.style.height = r.height + 'px';
+  };
+  layer.addEventListener('mousemove', e => show(e.clientX, e.clientY));
+  layer.addEventListener('click', e => {
+    e.stopPropagation();
+    show(e.clientX, e.clientY);
+    if (!target) return;
+    undo.push(apply(target));
+    show(e.clientX, e.clientY);
+  });
+  const onKey = e => {
+    if (e.key === 'Escape') stop();
+    else if (e.key.toLowerCase() === 'z' && undo.length) undo.pop()();
+    else return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  };
+  const stop = () => {
+    removeEventListener('keydown', onKey, true);
+    host.remove();
+    delete window.__bmPick;
+  };
+  addEventListener('keydown', onKey, true);
+  window.__bmPick = { name, stop };
+}
+// @fn restyle
+// 要素に !important の指定を足し、元に戻す関数を返す
+function restyle(node, styles) {
+  const before = node.getAttribute('style');
+  for (const [k, v] of Object.entries(styles)) node.style.setProperty(k, v, 'important');
+  return () => before === null ? node.removeAttribute('style') : node.setAttribute('style', before);
+}

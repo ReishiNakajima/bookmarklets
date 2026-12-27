@@ -33,7 +33,14 @@ const built = readdirSync(fileURLToPath(new URL('src/', root)))
       if (!m) throw new Error(`${f}: // @${key} がありません`);
       return m[1].trim();
     };
-    const used = shared.filter(s => new RegExp('\\b' + s.name + '\\(').test(src));
+    const calls = (code, name) => new RegExp('(?<!function )\\b' + name + '\\(').test(code);
+    let used = [];
+    for (let text = src, more = true; more;) {
+      const add = shared.filter(s => !used.includes(s) && calls(text, s.name));
+      used = [...used, ...add];
+      text += add.map(s => s.code).join('\n');
+      more = add.length > 0;
+    }
     const code = 'void (async()=>{\n' + shrink(used.map(s => s.code).join('\n') + '\n' + src) + '\n})();';
     const url = 'javascript:' + encodeURIComponent(code);
     const file = f.replace(/\.js$/, '.bookmarklet.js');

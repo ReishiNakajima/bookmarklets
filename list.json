@@ -5,6 +5,12 @@
     "description": "表示中のページを「タイトル付き HTML リンク」としてクリップボードにコピー（貼り付け先が対応していればリンク、無理なら HTML ソース）"
   },
   {
+    "file": "blackout.bookmarklet.js",
+    "name": "墨塗り",
+    "description": "クリックした部分や選択した文字を黒く塗る（Z で戻す、Esc で終了。見た目だけの加工）",
+    "encoded": true
+  },
+  {
     "file": "copy-quote.bookmarklet.js",
     "name": "引用コピー",
     "description": "選択文に出典（タイトル・URL・閲覧日）を付けてコピー",

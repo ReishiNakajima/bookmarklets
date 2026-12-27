@@ -20,6 +20,7 @@
 | [count-chars](src/count-chars.js) | 文字数と読む時間 | 選択範囲（なければ本文）の文字数と、500字/分で読む時間 |
 | [highlight-words](src/highlight-words.js) | ページ内マーカー | 空白区切りの複数の語を色分けして件数を表示。もう一度押すと解除 |
 | [remove-overlays](src/remove-overlays.js) | じゃま者消し | 追従ヘッダーや全面バナーをクリックで消す。スクロール禁止も解除。Z で戻す、Esc で終了 |
+| [blackout](src/blackout.js) | 墨塗り | クリックした部分や、選んでから押した文字を黒く塗る。Z で戻す、Esc で終了。見た目だけの加工で、ページ内の文字は残る |
 | [pip](src/pip.js) | 小窓再生（PiP） | 一番大きい動画を小窓に出す。もう一度押すと戻す |
 | [open-map](src/open-map.js) | Googleマップで開く | 選択した住所・店名を検索 |
 | [to-calendar](src/to-calendar.js) | Googleカレンダーへ | 選択文の日付・時刻を読み取って予定の作成画面を開く（保存は自分で押す） |
@@ -35,7 +36,7 @@
 3. push すると、数分で公開ページに反映される
 4. 登録済みのブックマークは自動では変わらないので、入れ直す
 
-`toast`（右下の通知）・`copy`・`overlay`・`el` は `src/_shared.js` にあり、呼んでいるソースにだけ差し込まれる。
+`toast`（右下の通知）・`copy`・`overlay`・`el`・`picker`（クリックで要素を選ぶ）・`restyle` は `src/_shared.js` にあり、呼んでいるソースにだけ差し込まれる。
 行頭の空白を削って変換するので、ソースに複数行の文字列は書かない。
 `copy-html-link.bookmarklet.js` だけは手書きで、直接編集する。
 
