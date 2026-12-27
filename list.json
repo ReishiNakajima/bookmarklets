@@ -13,6 +13,13 @@
     "encoded": true
   },
   {
+    "file": "address-list.bookmarklet.js",
+    "name": "住所と電話の抜き出し",
+    "category": "旅行・おでかけ",
+    "description": "ページの住所・郵便番号・電話番号をまとめる",
+    "encoded": true
+  },
+  {
     "file": "alt-check.bookmarklet.js",
     "name": "代替テキストの点検",
     "category": "ページ点検",
@@ -24,6 +31,13 @@
     "name": "水槽",
     "category": "息抜き",
     "description": "画面の下が水槽になり、魚が泳ぐ。水の中をクリックするとエサが落ちる（もう一度押すか Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "around-here.bookmarklet.js",
+    "name": "周辺を探す",
+    "category": "旅行・おでかけ",
+    "description": "選んだ場所の近くのホテル・食事・駐車場などを地図で探す",
     "encoded": true
   },
   {
@@ -97,10 +111,24 @@
     "encoded": true
   },
   {
+    "file": "buy-brake.bookmarklet.js",
+    "name": "衝動買いストッパー",
+    "category": "買い物",
+    "description": "買う前の5つの質問と10秒の待ち時間",
+    "encoded": true
+  },
+  {
     "file": "calculator.bookmarklet.js",
     "name": "電卓",
     "category": "数字と時間",
     "description": "式をそのまま打って計算（1,200*1.1 など）",
+    "encoded": true
+  },
+  {
+    "file": "capital-quiz.bookmarklet.js",
+    "name": "世界の首都クイズ",
+    "category": "勉強・語学",
+    "description": "国の首都を4択で",
     "encoded": true
   },
   {
@@ -258,6 +286,13 @@
     "encoded": true
   },
   {
+    "file": "dictation.bookmarklet.js",
+    "name": "書き取り練習",
+    "category": "勉強・語学",
+    "description": "英文を聞いて打ち込み、違う語を確かめる",
+    "encoded": true
+  },
+  {
     "file": "dictionary.bookmarklet.js",
     "name": "辞書で引く",
     "category": "調べる",
@@ -269,6 +304,41 @@
     "name": "ページを下書き化",
     "category": "画面の片付け",
     "description": "ページの文字をその場で書き換えられる（自分の画面だけ）",
+    "encoded": true
+  },
+  {
+    "file": "element-quiz.bookmarklet.js",
+    "name": "元素記号クイズ",
+    "category": "勉強・語学",
+    "description": "元素記号から名前を4択で",
+    "encoded": true
+  },
+  {
+    "file": "en-blank.bookmarklet.js",
+    "name": "英単語の穴埋め",
+    "category": "勉強・語学",
+    "description": "英文の長めの単語を伏せる。クリックで答え",
+    "encoded": true
+  },
+  {
+    "file": "en-dict.bookmarklet.js",
+    "name": "英和辞典で引く",
+    "category": "勉強・語学",
+    "description": "選んだ英単語を英辞郎・Cambridge・YouGlish で引く",
+    "encoded": true
+  },
+  {
+    "file": "en-listen.bookmarklet.js",
+    "name": "英文リスニング",
+    "category": "勉強・語学",
+    "description": "英文を1文ずつ読み上げる。速さを変えてくり返し聞ける",
+    "encoded": true
+  },
+  {
+    "file": "exchange.bookmarklet.js",
+    "name": "外貨を円に",
+    "category": "旅行・おでかけ",
+    "description": "レートを自分で入れて、選んだ金額を円に直す",
     "encoded": true
   },
   {
@@ -300,10 +370,24 @@
     "encoded": true
   },
   {
+    "file": "find-shops.bookmarklet.js",
+    "name": "他の店でも探す",
+    "category": "買い物",
+    "description": "選んだ商品名を各通販で探すボタンを並べる",
+    "encoded": true
+  },
+  {
     "file": "fireflies.bookmarklet.js",
     "name": "蛍",
     "category": "息抜き",
     "description": "暗くした画面に蛍が飛ぶ",
+    "encoded": true
+  },
+  {
+    "file": "flash-cards.bookmarklet.js",
+    "name": "暗記カード",
+    "category": "勉強・語学",
+    "description": "「問題,答え」を貼り付けると、めくるカードになる",
     "encoded": true
   },
   {
@@ -370,10 +454,31 @@
     "encoded": true
   },
   {
+    "file": "hype-check.bookmarklet.js",
+    "name": "煽り表示チェック",
+    "category": "買い物",
+    "description": "「残りわずか」「今だけ」など急がせる言葉に印を付ける",
+    "encoded": true
+  },
+  {
     "file": "image-urls.bookmarklet.js",
     "name": "画像URL一覧",
     "category": "コピー",
     "description": "大きめの画像の URL を並べてコピー",
+    "encoded": true
+  },
+  {
+    "file": "installment.bookmarklet.js",
+    "name": "分割払いの総額",
+    "category": "買い物",
+    "description": "回数と年率から、毎月の支払いと手数料を出す",
+    "encoded": true
+  },
+  {
+    "file": "item-copy.bookmarklet.js",
+    "name": "商品メモをコピー",
+    "category": "買い物",
+    "description": "商品名・値段・URL を表に貼れる1行でコピー",
     "encoded": true
   },
   {
@@ -454,10 +559,24 @@
     "encoded": true
   },
   {
+    "file": "mental-math.bookmarklet.js",
+    "name": "暗算ドリル",
+    "category": "勉強・語学",
+    "description": "足し算・引き算・かけ算を10問",
+    "encoded": true
+  },
+  {
     "file": "minutes.bookmarklet.js",
     "name": "議事録ひな形",
     "category": "文章の仕事",
     "description": "日付とページ名が入った議事録の枠をコピー",
+    "encoded": true
+  },
+  {
+    "file": "model-number.bookmarklet.js",
+    "name": "型番を探す",
+    "category": "買い物",
+    "description": "ページの型番・JANコードらしい文字を拾う（クリックでコピー）",
     "encoded": true
   },
   {
@@ -510,6 +629,13 @@
     "encoded": true
   },
   {
+    "file": "open-hours.bookmarklet.js",
+    "name": "営業時間を探す",
+    "category": "旅行・おでかけ",
+    "description": "営業時間・定休日・料金が書かれた行を抜き出す",
+    "encoded": true
+  },
+  {
     "file": "open-map.bookmarklet.js",
     "name": "Googleマップで開く",
     "category": "調べる",
@@ -521,6 +647,13 @@
     "name": "見出し目次",
     "category": "読み解く",
     "description": "見出しから目次を作り、クリックで移動",
+    "encoded": true
+  },
+  {
+    "file": "packing.bookmarklet.js",
+    "name": "持ち物チェック",
+    "category": "旅行・おでかけ",
+    "description": "旅行の持ち物を確認するリスト",
     "encoded": true
   },
   {
@@ -587,10 +720,38 @@
     "encoded": true
   },
   {
+    "file": "place-weather.bookmarklet.js",
+    "name": "行き先の天気",
+    "category": "旅行・おでかけ",
+    "description": "選んだ地名の天気を検索",
+    "encoded": true
+  },
+  {
+    "file": "point-talk.bookmarklet.js",
+    "name": "指差し英会話",
+    "category": "旅行・おでかけ",
+    "description": "旅先で使う英語を、表示して読み上げる",
+    "encoded": true
+  },
+  {
     "file": "pomodoro.bookmarklet.js",
     "name": "25分タイマー",
     "category": "数字と時間",
     "description": "25分集中＋5分休憩をくり返す。残り時間はタブ名にも出る",
+    "encoded": true
+  },
+  {
+    "file": "pref-quiz.bookmarklet.js",
+    "name": "県庁所在地クイズ",
+    "category": "勉強・語学",
+    "description": "都道府県の県庁所在地を4択で",
+    "encoded": true
+  },
+  {
+    "file": "price-list.bookmarklet.js",
+    "name": "値段の抜き出し",
+    "category": "買い物",
+    "description": "ページの値段を安い順に並べ、クリックで場所へ移動",
     "encoded": true
   },
   {
@@ -650,6 +811,20 @@
     "encoded": true
   },
   {
+    "file": "reading-speed.bookmarklet.js",
+    "name": "読む速さを測る",
+    "category": "勉強・語学",
+    "description": "読み始めと読み終わりを押して、1分あたりの字数を出す",
+    "encoded": true
+  },
+  {
+    "file": "real-price.bookmarklet.js",
+    "name": "実質いくら",
+    "category": "買い物",
+    "description": "クーポン・ポイント・送料を入れて、実際の負担を出す",
+    "encoded": true
+  },
+  {
     "file": "red-sheet.bookmarklet.js",
     "name": "赤シート",
     "category": "読み解く",
@@ -671,10 +846,24 @@
     "encoded": true
   },
   {
+    "file": "review-search.bookmarklet.js",
+    "name": "評判を調べる",
+    "category": "買い物",
+    "description": "商品名の「評判」「壊れた」「後悔」などで検索",
+    "encoded": true
+  },
+  {
     "file": "roulette.bookmarklet.js",
     "name": "ルーレット",
     "category": "演出",
     "description": "候補を並べて1つに決める（昼ごはん・順番決め）",
+    "encoded": true
+  },
+  {
+    "file": "route-here.bookmarklet.js",
+    "name": "ここへの行き方",
+    "category": "旅行・おでかけ",
+    "description": "選んだ住所・施設名への経路を Google マップで開く",
     "encoded": true
   },
   {
@@ -720,6 +909,13 @@
     "encoded": true
   },
   {
+    "file": "shop-terms.bookmarklet.js",
+    "name": "送料と返品の条件",
+    "category": "買い物",
+    "description": "送料・返品・保証・定期購入が書かれた行を抜き出す",
+    "encoded": true
+  },
+  {
     "file": "show-password.bookmarklet.js",
     "name": "パスワードを表示",
     "category": "セキュリティ",
@@ -752,6 +948,20 @@
     "name": "読み上げ",
     "category": "読みやすく",
     "description": "選択した文章か本文を声で読む。速さを変えられる（もう一度押すと停止）",
+    "encoded": true
+  },
+  {
+    "file": "speed-read.bookmarklet.js",
+    "name": "速読トレーニング",
+    "category": "勉強・語学",
+    "description": "本文を短い区切りで次々に表示する",
+    "encoded": true
+  },
+  {
+    "file": "stay-search.bookmarklet.js",
+    "name": "宿を比べる",
+    "category": "旅行・おでかけ",
+    "description": "選んだ地名・宿名を各予約サイトで探すボタンを並べる",
     "encoded": true
   },
   {
@@ -794,6 +1004,13 @@
     "name": "数字の合計",
     "category": "数字と時間",
     "description": "選んだ範囲の数字を拾って、合計・平均・件数を出す（クリックでコピー）",
+    "encoded": true
+  },
+  {
+    "file": "summary-drill.bookmarklet.js",
+    "name": "要約の練習",
+    "category": "勉強・語学",
+    "description": "読んだ内容を100字でまとめる練習",
     "encoded": true
   },
   {
@@ -846,6 +1063,13 @@
     "encoded": true
   },
   {
+    "file": "transit.bookmarklet.js",
+    "name": "乗換を調べる",
+    "category": "旅行・おでかけ",
+    "description": "出発と到着を入れて Yahoo!乗換案内を開く",
+    "encoded": true
+  },
+  {
     "file": "translate.bookmarklet.js",
     "name": "翻訳する",
     "category": "調べる",
@@ -853,10 +1077,31 @@
     "encoded": true
   },
   {
+    "file": "trip-cost.bookmarklet.js",
+    "name": "旅費の見積もり",
+    "category": "旅行・おでかけ",
+    "description": "交通・宿・食事などを入れて合計と1人分を出す",
+    "encoded": true
+  },
+  {
+    "file": "trip-memo.bookmarklet.js",
+    "name": "旅のメモ帳",
+    "category": "旅行・おでかけ",
+    "description": "行きたい場所を1クリックでためて、まとめてコピー（そのサイトに保存）",
+    "encoded": true
+  },
+  {
     "file": "typing.bookmarklet.js",
     "name": "タイピング練習",
     "category": "ゲーム",
     "description": "今のページの文章がお題。最大5問を打ち終えるまでの速さを測る（Esc で終了）",
+    "encoded": true
+  },
+  {
+    "file": "unit-price.bookmarklet.js",
+    "name": "単価くらべ",
+    "category": "買い物",
+    "description": "値段と量を入れて、どれが得かを比べる",
     "encoded": true
   },
   {
@@ -902,6 +1147,13 @@
     "encoded": true
   },
   {
+    "file": "vocab.bookmarklet.js",
+    "name": "単語帳",
+    "category": "勉強・語学",
+    "description": "選んだ語と意味をためて、めくって覚える（そのサイトに保存）",
+    "encoded": true
+  },
+  {
     "file": "warikan.bookmarklet.js",
     "name": "割り勘",
     "category": "数字と時間",
@@ -923,10 +1175,24 @@
     "encoded": true
   },
   {
+    "file": "wish-list.bookmarklet.js",
+    "name": "ほしい物メモ",
+    "category": "買い物",
+    "description": "ほしい物をためて、熱が冷めたか後で見返す（そのサイトに保存）",
+    "encoded": true
+  },
+  {
     "file": "word-freq.bookmarklet.js",
     "name": "よく出る言葉",
     "category": "読み解く",
     "description": "本文に多いカタカナ語・漢字語・英単語を数える",
+    "encoded": true
+  },
+  {
+    "file": "word-order.bookmarklet.js",
+    "name": "並べ替え問題",
+    "category": "勉強・語学",
+    "description": "英文の語順を組み立てる",
     "encoded": true
   },
   {

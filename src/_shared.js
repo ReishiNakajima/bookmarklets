@@ -437,3 +437,72 @@ function canvas(root) {
   root.append(c);
   return { c, g: c.getContext('2d') };
 }
+// @fn area
+function area(placeholder, value, height) {
+  const a = el('textarea', 'width:100%;box-sizing:border-box;border:1px solid #888;border-radius:6px;background:#fff;color:#000;font:13px sans-serif;padding:4px 6px;height:' + (height || 100) + 'px');
+  a.placeholder = placeholder;
+  a.value = value || '';
+  a.addEventListener('keydown', e => e.stopPropagation());
+  return a;
+}
+// @fn openButton
+function openButton(label, url) {
+  return button(label, () => window.open(url, '_blank', 'noopener'));
+}
+// @fn selected
+// 選んでいる文字。なければ入力してもらう
+function selected(question, fallback) {
+  return getSelection().toString().trim() || (prompt(question, fallback || '') || '').trim();
+}
+// @fn found
+// 本文から pattern に合う行を重複なしで拾う
+function found(pattern) {
+  return [...new Set(document.body.innerText.split('\n').map(l => l.trim()).filter(l => l && l.length < 200 && pattern.test(l)))];
+}
+// @fn listPanel
+function listPanel(name, title, lines, empty) {
+  if (!lines.length) return toast(empty);
+  const p = panel(name, title + '（' + lines.length + '）', 420);
+  if (!p) return;
+  for (const x of lines) p.body.append(el('div', 'border-bottom:1px solid #ddd;padding:3px 0', x));
+  p.foot.append(copyButton('コピー', () => lines.join('\n')));
+}
+// @fn enSentences
+// 本文の英文を1文ずつ取り出す
+function enSentences() {
+  const text = (getSelection().toString().trim() || document.body.innerText).replace(/[ \t]+/g, ' ');
+  return (text.match(/[A-Z][A-Za-z0-9 ,;:'"’“”()\-]{15,240}[.!?]/g) || []).slice(0, 300);
+}
+// @fn say
+function say(text, rate) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = rate || 1;
+  speechSynthesis.speak(u);
+}
+// @fn quiz
+// 4択。pairs は [問題, 答え] の並び
+function quiz(name, title, pairs, question) {
+  const p = panel(name, title, 300);
+  if (!p) return;
+  let right = 0;
+  let total = 0;
+  const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  const next = () => {
+    const [q, a] = pairs[Math.floor(Math.random() * pairs.length)];
+    const choices = shuffle([a].concat(shuffle([...new Set(pairs.map(x => x[1]))].filter(x => x !== a)).slice(0, 3)));
+    const info = el('div', 'min-height:22px', total ? '正解 ' + right + ' / ' + total : '');
+    let done = false;
+    p.body.replaceChildren(el('div', 'font:bold 22px sans-serif', question(q)), ...choices.map(c => button(c, b => {
+      if (done) return;
+      done = true;
+      total++;
+      if (c === a) right++;
+      b.style.background = c === a ? '#c8f0c8' : '#ffd0d0';
+      info.textContent = (c === a ? '正解！ ' : '正しくは「' + a + '」 ') + right + ' / ' + total;
+      p.body.append(button('次へ', next));
+    })), info);
+  };
+  next();
+}
